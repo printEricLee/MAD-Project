@@ -6,6 +6,8 @@ import { Dimensions } from 'react-native';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import Entypo from '@expo/vector-icons/Entypo';
+import { Circle } from 'react-native-svg';
+import PieChart from 'react-native-pie-chart'
 
 import Setting from './components/setting';
 
@@ -13,7 +15,10 @@ export default function App() {
 
   const [modalOpen, setModalOpen] = useState(false);
 
-  const [waterIntake, setWaterIntake] = useState(0);
+  const [waterIntake, setWaterIntake] = useState([
+    { value: 20, color: 'lightblue', label: { text: 'reached', fontWeight: 'bold' }},
+    { value: 100, color: '#D6D3D1', label: { text: 'Not reached', fontWeight: 'bold' }},
+  ]);
 
   return (
     <View style={styles.container}>
@@ -65,54 +70,12 @@ export default function App() {
 
         </View>
 
-        {/* <View>
-          <Card containerStyle={{height: 300}} >
-            <View></View>
-          </Card>
+        <View style={styles.intakeSize}>
+          <PieChart
+          widthAndHeight={Dimensions.get('window').height * 0.3}
+          series={waterIntake}
+          />
         </View>
-
-        <View>
-          <View style={{ flexDirection: 'row' }}>
-
-            <TouchableOpacity>
-              <Card
-                containerStyle={{ alignItems: 'center', width: Dimensions.get('window').width * 0.5 }}>
-                <Entypo name="cup" size={24} color="black" />
-                <Text>cup</Text>
-                <Text>250 ml</Text>
-              </Card>
-            </TouchableOpacity>
-
-            <TouchableOpacity>
-              <Card
-                containerStyle={{ alignItems: 'center', width: Dimensions.get('window').width * 0.5 }}>
-                <Entypo name="cup" size={24} color="black" />
-                <Text>Glass</Text>
-                <Text>300 ml</Text>
-              </Card>
-            </TouchableOpacity>
-          </View>
-
-          <View style={{ flexDirection: 'row' }}>
-            <TouchableOpacity>
-              <Card
-                containerStyle={{ alignItems: 'center', width: Dimensions.get('window').width * 0.5 }}>
-                <Entypo name="cup" size={24} color="black" />
-                <Text>bottle</Text>
-                <Text>750 ml</Text>
-              </Card>
-            </TouchableOpacity>
-
-            <TouchableOpacity>
-              <Card
-                containerStyle={{ alignItems: 'center', width: Dimensions.get('window').width * 0.5 }}>
-                <Entypo name="cup" size={24} color="black" />
-                <Text>Canteen</Text>
-                <Text>1000 ml</Text>
-              </Card>
-            </TouchableOpacity>
-          </View>
-        </View> */}
 
       </View>
 
@@ -151,14 +114,10 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-end',
   },
   logoIcon: {
-    flex: 1,
-    // right: '100%',
-    // width: Dimensions.get('window').width,
     flexDirection: 'row',
     margin: 20,
   },
   tabContainer: {
-    flex: 1,
     flexDirection: 'row',
     backgroundColor: '#e4e9f0',
     borderRadius: 20,
@@ -183,5 +142,16 @@ const styles = StyleSheet.create({
   },
   typeOfWater: {
 
+  },
+  intakeSize: {
+    backgroundColor: 'white',
+    width: Dimensions.get('window').width * 0.7,
+    height: Dimensions.get('window').height * 0.4,
+    borderRadius: 20,
+    overflow: 'hidden',
+    marginTop: 20,
+    justifyContent: 'center',
+    alignItems: 'center',
+    margin: 'auto',
   },
 });
