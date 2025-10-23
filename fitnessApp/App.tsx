@@ -5,12 +5,15 @@ import { Dimensions } from 'react-native';
 
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
+import Entypo from '@expo/vector-icons/Entypo';
 
 import Setting from './components/setting';
 
 export default function App() {
 
   const [modalOpen, setModalOpen] = useState(false);
+
+  const [waterIntake, setWaterIntake] = useState(0);
 
   return (
     <View style={styles.container}>
@@ -34,33 +37,84 @@ export default function App() {
         </View>
       </Modal>
 
-      <View style={styles.logoIcon}>
-        <View>
+      <View>
+        <View style={styles.logoIcon}>
+
           <FontAwesome6
             name="glass-water"
             size={50}
             color="black"
           />
+
+          <View style={{ marginLeft: 60 }}>
+            <Text style={{ fontSize: 20, fontWeight: 'bold' }}>Hydration Tracker</Text>
+            <Text style={{ color: '#666', marginTop: 4 }}>Stay healthy, stay hydrated</Text>
+          </View>
+
         </View>
 
-        <View style={{ marginLeft: 60, position: 'absolute', }}>
-          <Text style={{ fontSize: 20, fontWeight: 'bold' }}>Hydration Tracker</Text>
-          <Text style={{ color: '#666', marginTop: 4 }}>Stay healthy, stay hydrated</Text>
+        <View style={styles.tabContainer}>
+
+          <TouchableOpacity style={[styles.tab, styles.activeTab]}>
+            <Text style={styles.activeTabText}>Today</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.tab}>
+            <Text style={styles.tabText}>History</Text>
+          </TouchableOpacity>
+
         </View>
+
+        {/* <View>
+          <Card containerStyle={{height: 300}} >
+            <View></View>
+          </Card>
+        </View>
+
+        <View>
+          <View style={{ flexDirection: 'row' }}>
+
+            <TouchableOpacity>
+              <Card
+                containerStyle={{ alignItems: 'center', width: Dimensions.get('window').width * 0.5 }}>
+                <Entypo name="cup" size={24} color="black" />
+                <Text>cup</Text>
+                <Text>250 ml</Text>
+              </Card>
+            </TouchableOpacity>
+
+            <TouchableOpacity>
+              <Card
+                containerStyle={{ alignItems: 'center', width: Dimensions.get('window').width * 0.5 }}>
+                <Entypo name="cup" size={24} color="black" />
+                <Text>Glass</Text>
+                <Text>300 ml</Text>
+              </Card>
+            </TouchableOpacity>
+          </View>
+
+          <View style={{ flexDirection: 'row' }}>
+            <TouchableOpacity>
+              <Card
+                containerStyle={{ alignItems: 'center', width: Dimensions.get('window').width * 0.5 }}>
+                <Entypo name="cup" size={24} color="black" />
+                <Text>bottle</Text>
+                <Text>750 ml</Text>
+              </Card>
+            </TouchableOpacity>
+
+            <TouchableOpacity>
+              <Card
+                containerStyle={{ alignItems: 'center', width: Dimensions.get('window').width * 0.5 }}>
+                <Entypo name="cup" size={24} color="black" />
+                <Text>Canteen</Text>
+                <Text>1000 ml</Text>
+              </Card>
+            </TouchableOpacity>
+          </View>
+        </View> */}
 
       </View>
-
-      {/* <View style={styles.tabContainer}>
-
-        <TouchableOpacity style={[styles.tab, styles.activeTab]}>
-          <Text style={styles.activeTabText}>Today</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.tab}>
-          <Text style={styles.tabText}>History</Text>
-        </TouchableOpacity>
-
-      </View> */}
 
       <StatusBar style="auto" />
     </View>
@@ -71,9 +125,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: 'lightblue',
-    flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
     paddingTop: 40,
   },
   setting: {
@@ -99,9 +151,11 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-end',
   },
   logoIcon: {
-    alignSelf: 'flex-start',
-    margin: 35,
+    flex: 1,
+    // right: '100%',
+    // width: Dimensions.get('window').width,
     flexDirection: 'row',
+    margin: 20,
   },
   tabContainer: {
     flex: 1,
@@ -109,7 +163,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#e4e9f0',
     borderRadius: 20,
     overflow: 'hidden',
-    alignSelf: 'flex-start',
+    // width: Dimensions.get('window').width,
   },
   tab: {
     flex: 1,
@@ -126,5 +180,8 @@ const styles = StyleSheet.create({
   activeTabText: {
     color: 'black',
     fontWeight: '700',
+  },
+  typeOfWater: {
+
   },
 });

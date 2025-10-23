@@ -10,12 +10,15 @@
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
+    "@rneui/themed": "^4.0.0-rc.8",
     "expo": "~54.0.18",
     "expo-status-bar": "~3.0.8",
     "formik": "^2.4.6",
     "react": "19.1.0",
+    "react-dom": "19.1.0",
     "react-native": "0.81.5",
-    "react-native-numeric-input": "^1.9.1"
+    "react-native-numeric-input": "^1.9.1",
+    "react-native-web": "^0.21.0"
   },
   "devDependencies": {
     "@types/react": "~19.1.0",

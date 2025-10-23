@@ -17,7 +17,12 @@ export default function Setting({ setModalOpen }: any) {
         >
           {(props) => (
             <View style={styles.container}>
-              <TouchableOpacity onPress={() => setModalOpen(false)} style={styles.modalSetting}>
+
+              <TouchableOpacity
+                onPress={() => setModalOpen(false)}
+                style={styles.modalSetting}
+                hitSlop={{ top: 10, bottom: 10, left: 20, right: 20 }}
+              >
                 <Entypo name="cross" size={24} color="black" />
               </TouchableOpacity>
 
@@ -128,6 +133,7 @@ const styles = StyleSheet.create({
   modalSetting: {
     position: 'absolute',
     marginTop: 10,
+    marginRight: 10,
     right: 10,
     alignSelf: 'flex-end',
   },
