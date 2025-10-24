@@ -1,18 +1,18 @@
 import React from 'react';
 import { StyleSheet, Button, TextInput, View, Text, TouchableOpacity } from 'react-native';
 import { Formik } from 'formik';
-import NumericInput from 'react-native-numeric-input';
 import { Dimensions } from 'react-native';
 import Entypo from '@expo/vector-icons/Entypo';
 
-export default function Setting({ setModalOpen }: any) {
+export default function Setting({ setModalOpen, saveSetting}: any) {
   return (
     <View>
       <View style={styles.container}>
         <Formik
           initialValues={{ dailyGoal: '2000', cupSize: '250', reminderInterval: '60' }}
           onSubmit={(values) => {
-            console.log(values);
+            console.log(values),
+            saveSetting(values)
           }}
         >
           {(props) => (
@@ -35,7 +35,6 @@ export default function Setting({ setModalOpen }: any) {
                 style={styles.input}
                 keyboardType="numeric"
                 onChangeText={props.handleChange('dailyGoal')}
-                onBlur={props.handleBlur('dailyGoal')}
                 value={props.values.dailyGoal}
               />
               <Text style={styles.note}>Recommended: 2000-3000ml (8-12 cups)</Text>
@@ -46,7 +45,6 @@ export default function Setting({ setModalOpen }: any) {
                 style={styles.input}
                 keyboardType="numeric"
                 onChangeText={props.handleChange('cupSize')}
-                onBlur={props.handleBlur('cupSize')}
                 value={props.values.cupSize}
               />
               <Text style={styles.note}>Standard cup is 250ml (8 oz)</Text>
@@ -57,7 +55,6 @@ export default function Setting({ setModalOpen }: any) {
                 style={styles.input}
                 keyboardType="numeric"
                 onChangeText={props.handleChange('reminderInterval')}
-                onBlur={props.handleBlur('reminderInterval')}
                 value={props.values.reminderInterval}
               />
               <Text style={styles.note}>How often to remind you to drink water</Text>
@@ -82,12 +79,7 @@ export default function Setting({ setModalOpen }: any) {
               </View>
 
               {/* Buttons */}
-              <TouchableOpacity style={styles.saveButton} onPress={() => {
-                props.handleSubmit,
-                  setModalOpen(false)
-              }
-              }
-              >
+              <TouchableOpacity style={styles.saveButton} onPress={props.handleSubmit as any}>
                 <Text style={styles.saveButtonText}>Save Changes</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.cancelButton} onPress={() => setModalOpen(false)}>
@@ -114,7 +106,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontWeight: 'bold',
-    marginTop: 12,
+    marginTop: 20,
     marginBottom: 4,
   },
   input: {
