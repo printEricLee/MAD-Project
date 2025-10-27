@@ -12,7 +12,7 @@ export default function App() {
 
   const [modalOpen, setModalOpen] = useState<true | false>(false);
 
-  const [waterIntake, setWaterIntake] = useState<number>(200);
+  const [waterIntake, setWaterIntake] = useState<number>(0);
 
   const [goal, setGoal] = useState<number>(2000);
 
