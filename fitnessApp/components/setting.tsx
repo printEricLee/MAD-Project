@@ -4,15 +4,16 @@ import { Formik } from 'formik';
 import { Dimensions } from 'react-native';
 import Entypo from '@expo/vector-icons/Entypo';
 
-export default function Setting({ setModalOpen, saveSetting}: any) {
+export default function Setting({ setModalOpen, saveSetting, goal, cupSize, reminTime}: any) {
+
   return (
     <View>
       <View style={styles.container}>
         <Formik
-          initialValues={{ dailyGoal: '2000', cupSize: '250', reminderInterval: '60' }}
+          initialValues={{goal, cupSize, reminTime}}
           onSubmit={(values) => {
             console.log(values),
-            saveSetting(values)
+              saveSetting(values)
           }}
         >
           {(props) => (
@@ -34,8 +35,8 @@ export default function Setting({ setModalOpen, saveSetting}: any) {
               <TextInput
                 style={styles.input}
                 keyboardType="numeric"
-                onChangeText={props.handleChange('dailyGoal')}
-                value={props.values.dailyGoal}
+                onChangeText={props.handleChange('goal')}
+                value={String(props.values.goal)}
               />
               <Text style={styles.note}>Recommended: 2000-3000ml (8-12 cups)</Text>
 
@@ -45,7 +46,7 @@ export default function Setting({ setModalOpen, saveSetting}: any) {
                 style={styles.input}
                 keyboardType="numeric"
                 onChangeText={props.handleChange('cupSize')}
-                value={props.values.cupSize}
+                value={String(props.values.cupSize)}
               />
               <Text style={styles.note}>Standard cup is 250ml (8 oz)</Text>
 
@@ -54,8 +55,8 @@ export default function Setting({ setModalOpen, saveSetting}: any) {
               <TextInput
                 style={styles.input}
                 keyboardType="numeric"
-                onChangeText={props.handleChange('reminderInterval')}
-                value={props.values.reminderInterval}
+                onChangeText={props.handleChange('reminTime')}
+                value={String(props.values.reminTime)}
               />
               <Text style={styles.note}>How often to remind you to drink water</Text>
 
@@ -63,16 +64,16 @@ export default function Setting({ setModalOpen, saveSetting}: any) {
               <Text style={styles.label}>Quick Presets</Text>
               <View style={styles.quickPresetContainer}>
                 <TouchableOpacity style={styles.quickPresetButton} onPress={() => {
-                  props.setFieldValue('dailyGoal', '2000');
+                  props.setFieldValue('goal', '2000');
                   props.setFieldValue('cupSize', '250');
-                  props.setFieldValue('reminderInterval', '60');
+                  props.setFieldValue('reminTime', '60');
                 }}>
                   <Text style={styles.quickPresetText}>Standard</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.quickPresetButton} onPress={() => {
-                  props.setFieldValue('dailyGoal', '3000');
+                  props.setFieldValue('goal', '3000');
                   props.setFieldValue('cupSize', '300');
-                  props.setFieldValue('reminderInterval', '45');
+                  props.setFieldValue('reminTime', '45');
                 }}>
                   <Text style={styles.quickPresetText}>Athletic</Text>
                 </TouchableOpacity>

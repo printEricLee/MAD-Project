@@ -13,19 +13,12 @@ import WaterType from './components/waterType';
 export default function App() {
 
   const [modalOpen, setModalOpen] = useState<true | false>(false);
-
   const [waterIntake, setWaterIntake] = useState<number>(0);
-
   const [goal, setGoal] = useState<number>(2000);
-
   const [cupSize, setCupSize] = useState<number>(250);
-
   const [reminTime, setReimTime] = useState<number>(60); //minute
-
   const timestamp = Date.now();
-
   const date = new Date(timestamp);
-
   const formattedDate = date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 
   const radius = 50;
@@ -73,7 +66,8 @@ export default function App() {
               <View style={styles.modalContainer}>
                 <View>
 
-                  <Setting saveSetting={saveSetting} setModalOpen={setModalOpen} />
+                  <Setting saveSetting={saveSetting} setModalOpen={setModalOpen} 
+                  goal={goal} cupSize={cupSize} reminTime={reminTime} />
 
                 </View>
               </View>
@@ -148,7 +142,7 @@ export default function App() {
 
               <Text style={{ alignItems: 'center', justifyContent: 'center' }}> Drinked: {waterIntake} ml</Text>
 
-              <Text style={{ alignItems: 'center', justifyContent: 'center' }}> {(waterIntake / goal) * 100}% compelete</Text>
+              <Text style={{ alignItems: 'center', justifyContent: 'center' }}> {Math.max((waterIntake % goal) * 100, 100)}% compelete</Text>
             </View>
           </View>
 
@@ -170,9 +164,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: 'lightblue',
-    justifyContent: 'space-between',
-    paddingTop: 20,
+    paddingTop: 5,
   },
+
   setting: {
     alignItems: 'flex-end',
     right: 10,

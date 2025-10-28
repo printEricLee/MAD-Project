@@ -16,7 +16,7 @@ const presets = [
 export default function WaterType({ customAmounts, addWater, recordDate = [], setRecordDate }: any) {
 
     return (
-        <View style={styles.intakeSize}>
+        <View style={styles.background}>
             <Text style={styles.addWatertitle}>Add Water</Text>
             <Text style={styles.addWatersubtitle}>Quick add preset amounts</Text>
 
@@ -92,7 +92,7 @@ export default function WaterType({ customAmounts, addWater, recordDate = [], se
 }
 
 const styles = StyleSheet.create({
-    intakeSize: {
+    background: {
         backgroundColor: 'white',
         width: Dimensions.get('window').width * 0.7,
         borderRadius: 20,
