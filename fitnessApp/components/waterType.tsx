@@ -2,6 +2,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Dimensions } from 'react-native';
+import { useEffect } from 'react';
 
 import SubRecord from './subRecord';
 
@@ -10,18 +11,17 @@ const presets = [
     { label: 'Cup', amount: 250, emoji: '☕' },
     { label: 'Bottle', amount: 500, emoji: '🍼' },
     { label: 'Large', amount: 750, emoji: '🍾' },
-
 ]
 
-const [recordDate, setRecordDate] = useState<recordType[]>([]);
-
-interface recordType {
-    id: number
-    time: Date;
-    quan: number;
-}
-
 export default function WaterType({ customAmounts, addWater }: any) {
+
+    const [recordDate, setRecordDate] = useState<recordType[]>([]);
+
+    interface recordType {
+        id: number
+        time: Date;
+        quan: number;
+    }
 
     return (
         <View style={styles.intakeSize}>
@@ -92,7 +92,7 @@ export default function WaterType({ customAmounts, addWater }: any) {
                     ))}
             </View>
 
-            <View>
+            <View style={{ display: 'none', }}>
                 <SubRecord recordDate={recordDate} setRecordDate={setRecordDate} />
             </View>
         </View>
