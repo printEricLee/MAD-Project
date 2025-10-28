@@ -54,8 +54,8 @@ export default function App() {
       <View style={styles.container}>
         <TouchableOpacity
           onPress={() => { setModalOpen(true); console.log("setModal=true"); }}
-          style={styles.setting}
-          hitSlop={{ top: 10, bottom: 10, left: 20, right: 20 }}
+          style={styles.setting_icon}
+          // hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
         >
           <MaterialIcons name="settings-suggest" size={24} color="black" />
         </TouchableOpacity>
@@ -167,7 +167,8 @@ const styles = StyleSheet.create({
     paddingTop: 5,
   },
 
-  setting: {
+  setting_icon: {
+    flex: 1,
     alignItems: 'flex-end',
     right: 10,
     top: 50,
@@ -194,6 +195,7 @@ const styles = StyleSheet.create({
     margin: 20,
   },
   tabContainer: {
+    // width: Dimensions.get('window').width * 0.7,
     flexDirection: 'row',
     backgroundColor: '#e4e9f0',
     borderRadius: 20,
