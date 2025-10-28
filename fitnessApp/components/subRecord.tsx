@@ -3,28 +3,32 @@ import { useState } from 'react';
 import { ScrollView, Text, View, FlatList, StyleSheet } from 'react-native';
 import { Dimensions } from 'react-native';
 
-export default function SubRecord({ cupSize }: any) {
+import WaterType from './waterType';
 
-    const [recordDate, setRecordDate] = useState<recordType[]>([
-        { id: 1, time: new Date(), quan: 150 },
-        { id: 2, time: new Date(), quan: 300 }
-    ]);
+const [recordDate, setRecordDate] = useState([]);
 
-    interface recordType {
-        id: number
-        time: Date;
-        quan: number;
-    }
+// interface recordType {
+//     id: number
+//     time: Date;
+//     quan: number;
+// }
+
+export default function SubRecord() {
 
     return (
         <ScrollView>
+
+            <View style={{display: 'none'}}>
+                <WaterType recordDate={recordDate} setRecordDate={setRecordDate} />
+            </View>
+
             <View style={style.background}>
                 <Text style={{ marginLeft: 20, marginTop: 20, fontWeight: 'bold', fontSize: 15, }} >Today's Log</Text>
                 <Text style={{ marginLeft: 20, marginBottom: 12, fontSize: 14, color: '#6b7280' }} >{recordDate.length} entries</Text>
 
                 {
-                    recordDate.map(item => (
-                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginLeft: 20, marginRight: 20 }}>
+                    recordDate.map((item: any) => (
+                        <View key={item.id} style={{ flexDirection: 'row', justifyContent: 'space-between', marginLeft: 20, marginRight: 20 }}>
                             <Text>
                                 {item.time.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
                             </Text>

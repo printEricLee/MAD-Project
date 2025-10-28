@@ -46,7 +46,7 @@ export default function App() {
     setWaterIntake(currentIntake => currentIntake + values);
   };
 
-  const customAmounts = [100, 200];
+  const customAmounts = [[]];
 
   return (
     <ScrollView>
@@ -147,7 +147,9 @@ export default function App() {
           <WaterType addWater={addWater} customAmounts={customAmounts} />
 
         </View>
+
         <SubRecord />
+        
         <StatusBar style="auto" />
       </View >
     </ScrollView>

@@ -3,14 +3,15 @@ import { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Dimensions } from 'react-native';
 
-const presets = [
-    { label: 'Small', amount: 150, emoji: '🥤' },
-    { label: 'Cup', amount: 250, emoji: '☕' },
-    { label: 'Bottle', amount: 500, emoji: '🍼' },
-    { label: 'Large', amount: 750, emoji: '🍾' },
-];
+export default function WaterType({ customAmounts, addWater, recordDate = [], setRecordDate }: any) {
 
-export default function WaterType({customAmounts, addWater}: any) {
+    const presets = [
+        { label: 'Small', amount: 150, emoji: '🥤' },
+        { label: 'Cup', amount: 250, emoji: '☕' },
+        { label: 'Bottle', amount: 500, emoji: '🍼' },
+        { label: 'Large', amount: 750, emoji: '🍾' },
+    ];
+
     return (
         <View style={styles.intakeSize}>
             <Text style={styles.addWatertitle}>Add Water</Text>
@@ -18,7 +19,22 @@ export default function WaterType({customAmounts, addWater}: any) {
 
             <View style={styles.addWatergrid}>
                 {presets.map(({ label, amount, emoji }) => (
-                    <TouchableOpacity key={label} style={styles.presetButton} onPress={() => addWater(amount)}>
+                    <TouchableOpacity
+                        key={label}
+                        style={styles.presetButton}
+                        onPress={() => {
+                            addWater(amount);
+                            setRecordDate((currantRecordDate: any) => [
+                                ...currantRecordDate,
+                                {
+                                    id: Math.random(),
+                                    time: new Date(),
+                                    quan: amount,
+                                }
+                            ]);
+                        }}
+                    >
+
                         <Text style={styles.emoji}>{emoji}</Text>
                         <Text style={styles.presetLabel}>{label}</Text>
                         <Text style={styles.presetAmount}>{amount}ml</Text>
@@ -31,19 +47,43 @@ export default function WaterType({customAmounts, addWater}: any) {
             <Text style={styles.subTitle}>Personal Standards</Text>
 
             <View style={styles.customRow}>
-                <TouchableOpacity style={styles.customButton} activeOpacity={0.7} onPress={() => addWater(50)}>
+                <TouchableOpacity style={styles.customButton} activeOpacity={0.7} onPress={() => {
+                    addWater(50);
+                    setRecordDate((currantRecordDate: any) => [
+                        ...currantRecordDate,
+                        {
+                            id: Math.random(),
+                            time: new Date(),
+                            quan: 50,
+                        }
+                    ])
+                }
+                }>
                     <Text style={styles.customPlus}>+</Text>
                 </TouchableOpacity>
-                {customAmounts.map((amount: number) => (
-                    <TouchableOpacity key={amount} style={styles.customAmountButton} activeOpacity={0.7} onPress={() => addWater(amount)}>
-                        <Text style={styles.customAmountText}>+{amount}ml</Text>
-                    </TouchableOpacity>
-                ))}
+                {
+                    customAmounts.map((amount: number) => (
+                        <TouchableOpacity key={amount} style={styles.customAmountButton} activeOpacity={0.7} onPress={() => {
+                            addWater(amount);
+                            setRecordDate((currantRecordDate: any) => [
+                                ...currantRecordDate,
+                                {
+                                    id: Math.random(),
+                                    time: new Date(),
+                                    quan: amount,
+                                }
+                            ])
+                        }
+                        }
+                        >
+                            <Text style={styles.customAmountText}>+{amount}ml</Text>
+                        </TouchableOpacity>
+                    ))}
             </View>
+
         </View>
     );
 }
-
 
 const styles = StyleSheet.create({
     intakeSize: {
