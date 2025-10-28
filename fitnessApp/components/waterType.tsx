@@ -3,14 +3,25 @@ import { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Dimensions } from 'react-native';
 
-export default function WaterType({ customAmounts, addWater, recordDate = [], setRecordDate }: any) {
+import SubRecord from './subRecord';
 
-    const presets = [
-        { label: 'Small', amount: 150, emoji: '🥤' },
-        { label: 'Cup', amount: 250, emoji: '☕' },
-        { label: 'Bottle', amount: 500, emoji: '🍼' },
-        { label: 'Large', amount: 750, emoji: '🍾' },
-    ];
+const presets = [
+    { label: 'Small', amount: 150, emoji: '🥤' },
+    { label: 'Cup', amount: 250, emoji: '☕' },
+    { label: 'Bottle', amount: 500, emoji: '🍼' },
+    { label: 'Large', amount: 750, emoji: '🍾' },
+
+]
+
+const [recordDate, setRecordDate] = useState<recordType[]>([]);
+
+interface recordType {
+    id: number
+    time: Date;
+    quan: number;
+}
+
+export default function WaterType({ customAmounts, addWater }: any) {
 
     return (
         <View style={styles.intakeSize}>
@@ -81,6 +92,9 @@ export default function WaterType({ customAmounts, addWater, recordDate = [], se
                     ))}
             </View>
 
+            <View>
+                <SubRecord recordDate={recordDate} setRecordDate={setRecordDate} />
+            </View>
         </View>
     );
 }
