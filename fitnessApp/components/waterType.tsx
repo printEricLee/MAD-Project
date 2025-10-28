@@ -13,15 +13,7 @@ const presets = [
     { label: 'Large', amount: 750, emoji: '🍾' },
 ]
 
-export default function WaterType({ customAmounts, addWater }: any) {
-
-    const [recordDate, setRecordDate] = useState<recordType[]>([]);
-
-    interface recordType {
-        id: number
-        time: Date;
-        quan: number;
-    }
+export default function WaterType({ customAmounts, addWater, recordDate = [], setRecordDate }: any) {
 
     return (
         <View style={styles.intakeSize}>

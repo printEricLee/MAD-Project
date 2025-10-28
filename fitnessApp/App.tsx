@@ -35,6 +35,14 @@ export default function App() {
   const progress = Math.min(waterIntake / goal, 1);
   const size = diameter + strokeWidth * 2;
 
+  const [recordDate, setRecordDate] = useState<recordType[]>([]);
+
+  interface recordType {
+    id: number
+    time: Date;
+    quan: number;
+  }
+
   const saveSetting = (setting: any) => {
     setGoal(setting.dailyGoal);
     setCupSize(setting.cupSize);
@@ -144,14 +152,14 @@ export default function App() {
             </View>
           </View>
 
-          <WaterType addWater={addWater} customAmounts={customAmounts} />
+          <WaterType addWater={addWater} customAmounts={customAmounts} recordDate={recordDate} setRecordDate={setRecordDate} />
 
-          <SubRecord />
+          <SubRecord recordDate={recordDate} setRecordDate={setRecordDate} />
 
         </View>
 
         {/* <SubRecord /> */}
-        
+
         <StatusBar style="auto" />
       </View >
     </ScrollView>
