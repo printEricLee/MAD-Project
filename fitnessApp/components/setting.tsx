@@ -4,36 +4,36 @@ import { Formik } from 'formik';
 import { Dimensions } from 'react-native';
 import Entypo from '@expo/vector-icons/Entypo';
 
-export default function Setting({ setModalOpen, saveSetting, goal, cupSize, reminTime}: any) {
+export default function Setting({ setModalOpen, saveSetting, goal, cupSize, reminTime }: any) {
 
   return (
     <View>
-      <View style={styles.container}>
+      <View style={styles.background}>
         <Formik
-          initialValues={{goal, cupSize, reminTime}}
+          initialValues={{ goal, cupSize, reminTime }}
           onSubmit={(values) => {
             console.log(values),
               saveSetting(values)
           }}
         >
           {(props) => (
-            <View style={styles.container}>
+            <>
 
               <TouchableOpacity
                 onPress={() => setModalOpen(false)}
-                style={styles.modalSetting}
+                style={styles.close_icon}
                 hitSlop={{ top: 10, bottom: 10, left: 20, right: 20 }}
               >
                 <Entypo name="cross" size={24} color="black" />
               </TouchableOpacity>
 
-              <Text style={styles.modalTitle}>Settings</Text>
+              <Text style={styles.Title}>Settings</Text>
               <Text style={styles.note}>Customize your hydration tracking preferences</Text>
 
               {/* Daily Goal */}
               <Text style={styles.label}>Daily Goal (ml)</Text>
               <TextInput
-                style={styles.input}
+                style={styles.box}
                 keyboardType="numeric"
                 onChangeText={props.handleChange('goal')}
                 value={String(props.values.goal)}
@@ -43,7 +43,7 @@ export default function Setting({ setModalOpen, saveSetting, goal, cupSize, remi
               {/* Default Cup Size */}
               <Text style={styles.label}>Default Cup Size (ml)</Text>
               <TextInput
-                style={styles.input}
+                style={styles.box}
                 keyboardType="numeric"
                 onChangeText={props.handleChange('cupSize')}
                 value={String(props.values.cupSize)}
@@ -53,7 +53,7 @@ export default function Setting({ setModalOpen, saveSetting, goal, cupSize, remi
               {/* Reminder Interval */}
               <Text style={styles.label}>Reminder Interval (minutes)</Text>
               <TextInput
-                style={styles.input}
+                style={styles.box}
                 keyboardType="numeric"
                 onChangeText={props.handleChange('reminTime')}
                 value={String(props.values.reminTime)}
@@ -68,25 +68,25 @@ export default function Setting({ setModalOpen, saveSetting, goal, cupSize, remi
                   props.setFieldValue('cupSize', '250');
                   props.setFieldValue('reminTime', '60');
                 }}>
-                  <Text style={styles.quickPresetText}>Standard</Text>
+                  <Text style={{ fontWeight: 'bold', color: '#000', }}>Standard</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.quickPresetButton} onPress={() => {
                   props.setFieldValue('goal', '3000');
                   props.setFieldValue('cupSize', '300');
                   props.setFieldValue('reminTime', '45');
                 }}>
-                  <Text style={styles.quickPresetText}>Athletic</Text>
+                  <Text style={{ fontWeight: 'bold', color: '#000', }}>Athletic</Text>
                 </TouchableOpacity>
               </View>
 
               {/* Buttons */}
               <TouchableOpacity style={styles.saveButton} onPress={props.handleSubmit as any}>
-                <Text style={styles.saveButtonText}>Save Changes</Text>
+                <Text style={{ color: '#fff', fontWeight: 'bold', fontSize: 16, }}>Save Changes</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.cancelButton} onPress={() => setModalOpen(false)}>
-                <Text style={styles.cancelButtonText}>Cancel</Text>
+                <Text style={{ color: '#000', fontSize: 16, }}>Cancel</Text>
               </TouchableOpacity>
-            </View>
+            </>
           )}
         </Formik>
 
@@ -97,20 +97,32 @@ export default function Setting({ setModalOpen, saveSetting, goal, cupSize, remi
 
 
 const styles = StyleSheet.create({
-  container: {
+  background: {
     padding: 20,
     backgroundColor: 'white',
-    borderRadius: 8,
+    borderRadius: 20,
     alignSelf: 'center',
     width: Dimensions.get('window').width * 0.95,
-    // height: Dimensions.get('window').height * 0.5,
   },
+
+  Title: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    alignItems: 'center',
+  },
+  note: {
+    fontSize: 12,
+    color: '#666',
+    marginTop: 4,
+  },
+
   label: {
     fontWeight: 'bold',
     marginTop: 20,
     marginBottom: 4,
   },
-  input: {
+
+  box: {
     borderWidth: 1,
     borderColor: '#ccc',
     borderRadius: 6,
@@ -118,23 +130,15 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     fontSize: 16,
   },
-  note: {
-    fontSize: 12,
-    color: '#666',
-    marginTop: 4,
-  },
-  modalSetting: {
+
+  close_icon: {
     position: 'absolute',
     marginTop: 10,
     marginRight: 10,
     right: 10,
     alignSelf: 'flex-end',
   },
-  modalTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    alignItems: 'center',
-  },
+
   saveButton: {
     backgroundColor: '#000014',
     paddingVertical: 12,
@@ -142,11 +146,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
     alignItems: 'center',
   },
-  saveButtonText: {
-    color: '#fff',
-    fontWeight: 'bold',
-    fontSize: 16,
-  },
+
   cancelButton: {
     backgroundColor: '#fff',
     paddingVertical: 12,
@@ -156,15 +156,13 @@ const styles = StyleSheet.create({
     borderColor: '#ccc',
     alignItems: 'center',
   },
-  cancelButtonText: {
-    color: '#000',
-    fontSize: 16,
-  },
+
   quickPresetContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginVertical: 12,
   },
+
   quickPresetButton: {
     flex: 1,
     paddingVertical: 10,
@@ -174,9 +172,5 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     alignItems: 'center',
     backgroundColor: '#fff',
-  },
-  quickPresetText: {
-    fontWeight: 'bold',
-    color: '#000',
   },
 });

@@ -37,7 +37,7 @@ export default function App() {
   }
 
   const saveSetting = (setting: any) => {
-    setGoal(setting.dailyGoal);
+    setGoal(setting.goal);
     setCupSize(setting.cupSize);
     setReimTime(setting.reminTime);
     setModalOpen(false);
