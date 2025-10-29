@@ -132,10 +132,6 @@ const styles = StyleSheet.create({
   },
 
   close_icon: {
-    position: 'absolute',
-    marginTop: 10,
-    marginRight: 10,
-    right: 10,
     alignSelf: 'flex-end',
   },
 

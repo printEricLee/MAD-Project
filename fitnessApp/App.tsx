@@ -49,58 +49,66 @@ export default function App() {
 
   const customAmounts = [100, 200];
 
+  const [activeTab, setActiveTab] = useState<'Today'|'History'|null>('Today');
+
   return (
     <ScrollView>
       <View style={styles.container}>
-        <TouchableOpacity
-          onPress={() => { setModalOpen(true); console.log("setModal=true"); }}
-          style={styles.setting_icon}
-          // hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-        >
-          <MaterialIcons name="settings-suggest" size={24} color="black" />
-        </TouchableOpacity>
 
-        <Modal visible={modalOpen} animationType='fade' transparent={true} >
-          <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-            <View style={styles.modalBackground}>
-              <View style={styles.modalContainer}>
-                <View>
-
-                  <Setting saveSetting={saveSetting} setModalOpen={setModalOpen} 
-                  goal={goal} cupSize={cupSize} reminTime={reminTime} />
-
-                </View>
-              </View>
-            </View>
-          </TouchableWithoutFeedback>
-        </Modal>
-
-        <View>
-          <View style={styles.logoIcon}>
-
-            <FontAwesome6
-              name="glass-water"
-              size={50}
-              color="black"
-            />
+        <View style={{ width: Dimensions.get('window').width * 0.8, justifyContent: 'center', paddingTop: 5 }}>
+          <View style={styles.topTitle} >
 
             <View style={{ marginLeft: 60 }}>
+              <FontAwesome6
+                name="glass-water"
+                size={50}
+                color="black"
+              />
+
               <Text style={{ fontSize: 20, fontWeight: 'bold' }}>Hydration Tracker</Text>
+
               <Text style={{ color: '#666', marginTop: 4 }}>Stay healthy, stay hydrated</Text>
+
             </View>
+
+            <TouchableOpacity
+              onPress={() => { setModalOpen(true); console.log("setModal=true"); }}
+              style={{ marginTop: 10, }}
+            >
+              <MaterialIcons name="settings-suggest" size={24} color="black" />
+            </TouchableOpacity>
+
+            <Modal visible={modalOpen} animationType='fade' transparent={true} >
+              <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+                <View style={styles.modalBackground}>
+                  <View>
+                    <View>
+
+                      <Setting saveSetting={saveSetting} setModalOpen={setModalOpen}
+                        goal={goal} cupSize={cupSize} reminTime={reminTime} />
+
+                    </View>
+                  </View>
+                </View>
+              </TouchableWithoutFeedback>
+            </Modal>
 
           </View>
 
           <View style={styles.tabContainer}>
-
-            <TouchableOpacity style={[styles.tab, styles.activeTab]}>
-              <Text style={styles.activeTabText}>Today</Text>
+            <TouchableOpacity
+              style={[styles.tab, activeTab === 'Today' && styles.activeTab]}
+              onPress={() => setActiveTab('Today')}
+            >
+              <Text style={activeTab === 'Today' ? styles.activeTabText : styles.tabText}>Today</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity style={styles.tab}>
-              <Text style={styles.tabText}>History</Text>
+            <TouchableOpacity
+              style={[styles.tab, activeTab === 'History' && styles.activeTab]}
+              onPress={() => setActiveTab('History')}
+            >
+              <Text style={activeTab === 'History' ? styles.activeTabText : styles.tabText}>History</Text>
             </TouchableOpacity>
-
           </View>
 
           <View style={styles.intakeSize}>
@@ -142,83 +150,70 @@ export default function App() {
 
               <Text style={{ alignItems: 'center', justifyContent: 'center' }}> Drinked: {waterIntake} ml</Text>
 
-              <Text style={{ alignItems: 'center', justifyContent: 'center' }}> {Math.max((waterIntake % goal) * 100, 100)}% compelete</Text>
+              <Text style={{ alignItems: 'center', justifyContent: 'center' }}> {Math.floor(Math.min((waterIntake / goal) * 100, 100))}% compelete</Text>
             </View>
           </View>
 
           <WaterType addWater={addWater} customAmounts={customAmounts} recordDate={recordDate} setRecordDate={setRecordDate} />
 
           <SubRecord recordDate={recordDate} setRecordDate={setRecordDate} />
+          <StatusBar style="auto" />
+        </View >
 
-        </View>
+      </View> {/* container */}
 
-        {/* <SubRecord /> */}
-
-        <StatusBar style="auto" />
-      </View >
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
+
   container: {
     flex: 1,
     backgroundColor: 'lightblue',
-    paddingTop: 5,
+    justifyContent: 'center',
+    flexDirection: 'row',
   },
 
-  setting_icon: {
-    flex: 1,
-    alignItems: 'flex-end',
-    right: 10,
-    top: 50,
-    marginRight: 20,
-  },
   modalBackground: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.5)',
     justifyContent: 'center',
-    alignItems: 'center',
-    height: Dimensions.get('window').height,
   },
-  modalContainer: {
-    justifyContent: 'space-between',
-  },
-  modalSetting: {
-    position: 'absolute',
-    marginTop: 10,
-    right: 10,
-    alignSelf: 'flex-end',
-  },
-  logoIcon: {
+
+  topTitle: {
     flexDirection: 'row',
     margin: 20,
+    justifyContent: 'space-between'
   },
+
+
+
   tabContainer: {
-    // width: Dimensions.get('window').width * 0.7,
     flexDirection: 'row',
     backgroundColor: '#e4e9f0',
     borderRadius: 20,
     overflow: 'hidden',
-    marginLeft: 20,
-    marginRight: 20,
   },
   tab: {
     flex: 1,
-    paddingVertical: 10,
+    padding: 10,
     alignItems: 'center',
   },
   activeTab: {
     backgroundColor: 'white',
   },
   tabText: {
-    color: '#555',
-    fontWeight: '600',
+    color: 'gray',
+    fontWeight: '700',
   },
   activeTabText: {
     color: 'black',
     fontWeight: '700',
   },
+
+
+
   intakeSize: {
     backgroundColor: 'white',
     width: Dimensions.get('window').width * 0.7,
