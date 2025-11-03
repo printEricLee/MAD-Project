@@ -56,7 +56,6 @@ const styles = StyleSheet.create({
 
     record: {
         fontSize: 18,
-        // backgroundColor: 'lightblue',
         margin: 10,
         borderRadius: 10,
         paddingVertical: 14,
