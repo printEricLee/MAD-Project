@@ -22,7 +22,6 @@ export default function Setting({ setModalOpen, saveSetting, goal, cupSize, remi
               <TouchableOpacity
                 onPress={() => setModalOpen(false)}
                 style={styles.close_icon}
-                // hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
               >
                 <Entypo name="cross" size={24} color="black" />
               </TouchableOpacity>
@@ -167,6 +166,6 @@ const styles = StyleSheet.create({
     borderColor: '#ccc',
     borderRadius: 6,
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: 'white',
   },
 });
