@@ -2,9 +2,6 @@ import { StyleSheet, View, Text, TouchableOpacity, Modal, TouchableWithoutFeedba
 import { MaterialIcons, FontAwesome6 } from '@expo/vector-icons';
 
 import Setting from './setting';
-import GlobalCss from '../assets/css/style';
-
-import GlobalCss from '../assets/css/style';
 
 export default function Header({ setModalOpen, saveSetting, goal, cupSize, reminTime,
     modalOpen, activeTab, setActiveTab, navigation }: any) {
@@ -13,11 +10,9 @@ export default function Header({ setModalOpen, saveSetting, goal, cupSize, remin
         navigation.navigate('Home')
     }
     const historyPageHandler = () => {
-        navigation.navigate('History',
-            {
-                goal, cupSize, reminTime,
-                modalOpen, activeTab
-            }
+        navigation.navigate('History', 
+            {setModalOpen, saveSetting, goal, cupSize, reminTime,
+            modalOpen, activeTab, setActiveTab}
         )
     }
 
@@ -45,7 +40,7 @@ export default function Header({ setModalOpen, saveSetting, goal, cupSize, remin
                     <MaterialIcons name="settings-suggest" size={24} color="black" />
                 </TouchableOpacity>
 
-                <Modal visible={modalOpen} animationType='fade' transparent={true} onTouchCancel={() => setModalOpen(false)}>
+                <Modal visible={modalOpen} animationType='fade' transparent={true} >
                     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
                         <View style={styles.modalBackground}>
                             <View>
@@ -90,6 +85,13 @@ export default function Header({ setModalOpen, saveSetting, goal, cupSize, remin
 
 const styles = StyleSheet.create({
 
+    container: {
+        flex: 1,
+        backgroundColor: 'lightblue',
+        justifyContent: 'center',
+        flexDirection: 'row',
+    },
+
     modalBackground: {
         flex: 1,
         backgroundColor: 'rgba(0,0,0,0.5)',
@@ -101,6 +103,7 @@ const styles = StyleSheet.create({
         marginTop: 60,
         justifyContent: 'space-between'
     },
+
 
 
     tabContainer: {

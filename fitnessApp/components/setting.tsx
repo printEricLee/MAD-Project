@@ -3,9 +3,9 @@ import { StyleSheet, Button, TextInput, View, Text, TouchableOpacity } from 'rea
 import { Formik } from 'formik';
 import { Dimensions } from 'react-native';
 import { Entypo } from '@expo/vector-icons';
-import { useSetting } from './controlTool';
 
 export default function Setting({ setModalOpen, saveSetting, goal, cupSize, reminTime }: any) {
+
   return (
     <View>
       <View style={styles.background}>
