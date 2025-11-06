@@ -2,9 +2,17 @@ import React from 'react';
 import { StyleSheet, Button, TextInput, View, Text, TouchableOpacity } from 'react-native';
 import { Formik } from 'formik';
 import { Dimensions } from 'react-native';
-import Entypo from '@expo/vector-icons/Entypo';
+import { Entypo } from '@expo/vector-icons';
 
-export default function Setting({ setModalOpen, saveSetting, goal, cupSize, reminTime }: any) {
+interface HeaderProps {
+  setModalOpen: (open: boolean) => void;
+  saveSetting: (settings: any) => void;
+  goal: number;
+  cupSize: number;
+  reminTime: number;
+}
+
+export default function Setting({ setModalOpen, saveSetting, goal, cupSize, reminTime }: HeaderProps) {
 
   return (
     <View>

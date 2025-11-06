@@ -1,10 +1,7 @@
-import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { Dimensions, ScrollView, StyleSheet, View, Text, TouchableOpacity } from 'react-native';
-import Svg, { Circle } from 'react-native-svg';
 
 import Header from '../components/header';
-import Setting from '../components/setting';
 import Schedule from '../components/schedule';
 import SubRecord from '../components/subRecord';
 import WaterType from '../components/waterType';
@@ -17,7 +14,7 @@ export default function Home({ navigation }: any) {
     quan: number;
   }
 
-  const [modalOpen, setModalOpen] = useState(false);
+  const [modalOpen, setModalOpen] = useState<boolean>(false);
   const [waterIntake, setWaterIntake] = useState<number>(0);
   const [goal, setGoal] = useState<number>(2000);
   const [cupSize, setCupSize] = useState<number>(250);
@@ -44,25 +41,9 @@ export default function Home({ navigation }: any) {
 
         <View style={{ width: Dimensions.get('window').width * 0.8, paddingTop: 5 }}>
 
-          <Header setModalOpen={setModalOpen} saveSetting={saveSetting} modalOpen={modalOpen} goal={goal} cupSize={cupSize} reminTime={reminTime} />
-
-          <View style={styles.tabContainer}>
-            <TouchableOpacity
-              style={[styles.tab, activeTab === 'Today' && styles.activeTab]}
-              onPress={() => setActiveTab('Today')}
-            >
-              <Text style={activeTab === 'Today' ? styles.activeTabText : styles.tabText}>Today</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={[styles.tab, activeTab === 'History' && styles.activeTab]}
-              onPress={() => {
-                setActiveTab('History');
-              }}
-            >
-              <Text style={activeTab === 'History' ? styles.activeTabText : styles.tabText}>History</Text>
-            </TouchableOpacity>
-          </View>
+          <Header setModalOpen={setModalOpen} saveSetting={saveSetting} modalOpen={modalOpen} goal={goal} cupSize={cupSize}
+            reminTime={reminTime} activeTab={activeTab} setActiveTab={setActiveTab}
+            navigation={navigation} />
 
           <Schedule goal={goal} waterIntake={waterIntake} />
 

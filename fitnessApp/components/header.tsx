@@ -1,47 +1,92 @@
-import { Dimensions, ScrollView, StyleSheet, View, Text, TouchableOpacity, Modal, TouchableWithoutFeedback, Keyboard } from 'react-native';
-import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
+import { StyleSheet, View, Text, TouchableOpacity, Modal, TouchableWithoutFeedback, Keyboard } from 'react-native';
+import { MaterialIcons, FontAwesome6 } from '@expo/vector-icons';
 
 import Setting from './setting';
 
-export default function Header({ setModalOpen, saveSetting, goal, cupSize, reminTime, modalOpen }: any) {
+interface HeaderProps {
+    setModalOpen: (open: boolean) => void;
+    saveSetting: (settings: any) => void;
+    goal: number;
+    cupSize: number;
+    reminTime: number;
+    modalOpen: boolean;
+    activeTab: string;
+    setActiveTab: (tab: string) => void;
+    navigation: any;
+}
+
+export default function Header({ setModalOpen, saveSetting, goal, cupSize, reminTime,
+    modalOpen, activeTab, setActiveTab, navigation }: HeaderProps) {
+
+    const recordPageHandler = () => {
+        navigation.navigate('Home')
+    }
+    const historyPageHandler = () => {
+        navigation.navigate('History')
+    }
+
     return (
-        <View style={styles.topTitle} >
-            <View style={{ flexDirection: 'row' }}>
+        <View>
+            <View style={styles.topTitle} >
+                <View style={{ flexDirection: 'row' }}>
 
-                <FontAwesome6
-                    name="glass-water"
-                    size={50}
-                    color="black"
-                />
+                    <FontAwesome6
+                        name="glass-water"
+                        size={50}
+                        color="black"
+                    />
 
-                <View style={{ marginHorizontal: 20, }}>
-                    <Text style={{ fontSize: 20, fontWeight: 'bold' }}>Hydration Tracker</Text>
-                    <Text style={{ color: '#666' }}>Stay healthy, stay hydrated</Text>
+                    <View style={{ marginHorizontal: 20, }}>
+                        <Text style={{ fontSize: 20, fontWeight: 'bold' }}>Hydration Tracker</Text>
+                        <Text style={{ color: '#666' }}>Stay healthy, stay hydrated</Text>
+                    </View>
                 </View>
-            </View>
 
-            <TouchableOpacity
-                onPress={() => { setModalOpen(true); console.log("setting is opend"); }}
-                style={{ marginTop: 10, }}
-            >
-                <MaterialIcons name="settings-suggest" size={24} color="black" />
-            </TouchableOpacity>
+                <TouchableOpacity
+                    onPress={() => { setModalOpen(true); console.log("setting is opend"); }}
+                    style={{ marginTop: 10, }}
+                >
+                    <MaterialIcons name="settings-suggest" size={24} color="black" />
+                </TouchableOpacity>
 
-            <Modal visible={modalOpen} animationType='fade' transparent={true} >
-                <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-                    <View style={styles.modalBackground}>
-                        <View>
+                <Modal visible={modalOpen} animationType='fade' transparent={true} >
+                    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+                        <View style={styles.modalBackground}>
                             <View>
+                                <View>
 
-                                <Setting saveSetting={saveSetting} setModalOpen={setModalOpen}
-                                    goal={goal} cupSize={cupSize} reminTime={reminTime} />
+                                    <Setting saveSetting={saveSetting} setModalOpen={setModalOpen}
+                                        goal={goal} cupSize={cupSize} reminTime={reminTime} />
 
+                                </View>
                             </View>
                         </View>
-                    </View>
-                </TouchableWithoutFeedback>
-            </Modal>
+                    </TouchableWithoutFeedback>
+                </Modal>
+
+            </View>
+
+            <View style={styles.tabContainer}>
+                <TouchableOpacity
+                    style={[styles.tab, activeTab === 'Today' && styles.activeTab]}
+                    onPress={() => {
+                        setActiveTab('Today');
+                        recordPageHandler();
+                    }}
+                >
+                    <Text style={activeTab === 'Today' ? styles.activeTabText : styles.tabText}>Today</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                    style={[styles.tab, activeTab === 'History' && styles.activeTab]}
+                    onPress={() => {
+                        setActiveTab('History');
+                        historyPageHandler();
+                    }}
+                >
+                    <Text style={activeTab === 'History' ? styles.activeTabText : styles.tabText}>History</Text>
+                </TouchableOpacity>
+            </View>
 
         </View>
     );

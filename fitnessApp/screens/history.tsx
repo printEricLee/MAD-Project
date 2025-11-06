@@ -10,5 +10,7 @@ export default function History() {
 }
 
 const styles = StyleSheet.create({
-
+    container: {
+        backgroundColor: 'lightblue',
+    },
 })
