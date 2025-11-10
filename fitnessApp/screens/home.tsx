@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Dimensions, ScrollView, View} from 'react-native';
+import { Dimensions, ScrollView, StyleSheet, View, Text, TouchableOpacity } from 'react-native';
 
 import Header from '../components/header';
 import Schedule from '../components/schedule';
@@ -7,26 +7,35 @@ import SubRecord from '../components/subRecord';
 import WaterType from '../components/waterType';
 
 import GlobalCss from '../assets/css/style';
-import { useSetting } from '../components/controlTool';
 
 export default function Home({ navigation }: any) {
 
-  const { modalOpen, setModalOpen } = useSetting();
-  const { activeTab, setActiveTab } = useSetting();
+  interface recordType {
+    id: number
+    time: Date;
+    quan: number;
+  }
 
-  const {waterIntake, setWaterIntake} = useSetting();
-  const {goal, setGoal} = useSetting();
-  const {cupSize, setCupSize} = useSetting();
-  const {reminTime, setReimTime} = useSetting(); //minute
-  const {recordDate, setRecordDate} = useSetting();
+  const [modalOpen, setModalOpen] = useState<boolean>(false);
+  const [waterIntake, setWaterIntake] = useState<number>(0);
+  const [goal, setGoal] = useState<number>(2000);
+  const [cupSize, setCupSize] = useState<number>(250);
+  const [reminTime, setReimTime] = useState<number>(60); //minute
+  const [recordDate, setRecordDate] = useState<recordType[]>([]);
+  const [activeTab, setActiveTab] = useState('Today');
+
+  const saveSetting = (setting: any) => {
+    setGoal(setting.goal);
+    setCupSize(setting.cupSize);
+    setReimTime(setting.reminTime);
+    setModalOpen(false);
+  }
 
   const addWater = (values: number) => {
     setWaterIntake(currentIntake => currentIntake + values);
   };
 
   const customAmounts = [100, 200];
-
-  const { saveSetting } = useSetting();
 
   return (
     <ScrollView>

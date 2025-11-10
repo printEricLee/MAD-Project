@@ -6,6 +6,8 @@ import { useEffect } from 'react';
 
 import SubRecord from './subRecord';
 
+import GlobalCss from '../assets/css/style';
+
 const presets = [
     { label: 'Small', amount: 150, emoji: '🥤' },
     { label: 'Cup', amount: 250, emoji: '☕' },
@@ -16,7 +18,7 @@ const presets = [
 export default function WaterType({ customAmounts, addWater, recordDate = [], setRecordDate }: any) {
 
     return (
-        <View style={styles.background}>
+        <View style={GlobalCss.background}>
             <Text style={styles.addWatertitle}>Add Water</Text>
             <Text style={styles.addWatersubtitle}>Quick add preset amounts</Text>
 
@@ -92,14 +94,6 @@ export default function WaterType({ customAmounts, addWater, recordDate = [], se
 }
 
 const styles = StyleSheet.create({
-    background: {
-        backgroundColor: 'white',
-        width: Dimensions.get('window').width * 0.7,
-        borderRadius: 20,
-        overflow: 'hidden',
-        marginTop: 20,
-        margin: 'auto',
-    },
     sizeBoxcircle: {
         width: Dimensions.get('window').height * 0.2,
         height: Dimensions.get('window').height * 0.2,

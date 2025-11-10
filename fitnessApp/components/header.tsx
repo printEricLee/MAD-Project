@@ -4,6 +4,8 @@ import { MaterialIcons, FontAwesome6 } from '@expo/vector-icons';
 import Setting from './setting';
 import GlobalCss from '../assets/css/style';
 
+import GlobalCss from '../assets/css/style';
+
 export default function Header({ setModalOpen, saveSetting, goal, cupSize, reminTime,
     modalOpen, activeTab, setActiveTab, navigation }: any) {
 

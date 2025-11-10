@@ -1,6 +1,8 @@
 import { StyleSheet, View, Text} from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 
+import GlobalCss from '../assets/css/style';
+
 export default function Schedule({ waterIntake, goal }: any) {
 
     const radius = 50;
@@ -15,7 +17,7 @@ export default function Schedule({ waterIntake, goal }: any) {
     const formattedDate = date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 
     return (
-        <View style={styles.background}>
+        <View style={GlobalCss.background}>
 
             <View style={{ alignItems: 'center', marginBottom: 20, margin: 10 }}>
                 <Text style={{ fontWeight: 'bold', fontSize: 18 }}>Daily Progress</Text>
@@ -59,15 +61,6 @@ export default function Schedule({ waterIntake, goal }: any) {
 }
 
 const styles = StyleSheet.create({
-
-    background: {
-        backgroundColor: 'white',
-        width: Dimensions.get('window').width * 0.7,
-        borderRadius: 20,
-        overflow: 'hidden',
-        marginTop: 20,
-        margin: 'auto',
-    },
 
     sizeBoxtitle: {
         fontWeight: 'bold',
