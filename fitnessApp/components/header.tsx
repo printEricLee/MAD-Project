@@ -2,27 +2,21 @@ import { StyleSheet, View, Text, TouchableOpacity, Modal, TouchableWithoutFeedba
 import { MaterialIcons, FontAwesome6 } from '@expo/vector-icons';
 
 import Setting from './setting';
-
-interface HeaderProps {
-    setModalOpen: (open: boolean) => void;
-    saveSetting: (settings: any) => void;
-    goal: number;
-    cupSize: number;
-    reminTime: number;
-    modalOpen: boolean;
-    activeTab: string;
-    setActiveTab: (tab: string) => void;
-    navigation: any;
-}
+import GlobalCss from '../assets/css/style';
 
 export default function Header({ setModalOpen, saveSetting, goal, cupSize, reminTime,
-    modalOpen, activeTab, setActiveTab, navigation }: HeaderProps) {
+    modalOpen, activeTab, setActiveTab, navigation }: any) {
 
     const recordPageHandler = () => {
         navigation.navigate('Home')
     }
     const historyPageHandler = () => {
-        navigation.navigate('History')
+        navigation.navigate('History',
+            {
+                goal, cupSize, reminTime,
+                modalOpen, activeTab
+            }
+        )
     }
 
     return (
@@ -94,13 +88,6 @@ export default function Header({ setModalOpen, saveSetting, goal, cupSize, remin
 
 const styles = StyleSheet.create({
 
-    container: {
-        flex: 1,
-        backgroundColor: 'lightblue',
-        justifyContent: 'center',
-        flexDirection: 'row',
-    },
-
     modalBackground: {
         flex: 1,
         backgroundColor: 'rgba(0,0,0,0.5)',
@@ -112,7 +99,6 @@ const styles = StyleSheet.create({
         marginTop: 60,
         justifyContent: 'space-between'
     },
-
 
 
     tabContainer: {

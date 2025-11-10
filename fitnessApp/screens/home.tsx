@@ -1,33 +1,27 @@
 import { useState } from 'react';
-import { Dimensions, ScrollView, StyleSheet, View, Text, TouchableOpacity } from 'react-native';
+import { Dimensions, ScrollView, View} from 'react-native';
 
 import Header from '../components/header';
 import Schedule from '../components/schedule';
 import SubRecord from '../components/subRecord';
 import WaterType from '../components/waterType';
 
+import GlobalCss from '../assets/css/style';
+import { useSetting } from '../components/controlTool';
+
 export default function Home({ navigation }: any) {
 
-  interface recordType {
-    id: number
-    time: Date;
-    quan: number;
-  }
+  const { modalOpen, setModalOpen } = useSetting();
+  const { activeTab, setActiveTab } = useSetting();
 
-  const [modalOpen, setModalOpen] = useState<boolean>(false);
-  const [waterIntake, setWaterIntake] = useState<number>(0);
-  const [goal, setGoal] = useState<number>(2000);
-  const [cupSize, setCupSize] = useState<number>(250);
-  const [reminTime, setReimTime] = useState<number>(60); //minute
-  const [recordDate, setRecordDate] = useState<recordType[]>([]);
-  const [activeTab, setActiveTab] = useState('Today');
+  const {waterIntake, setWaterIntake} = useSetting();
+  const {goal, setGoal} = useSetting();
+  const {cupSize, setCupSize} = useSetting();
+  const {reminTime, setReimTime} = useSetting(); //minute
+  const {recordDate, setRecordDate} = useSetting();
+  
 
-  const saveSetting = (setting: any) => {
-    setGoal(setting.goal);
-    setCupSize(setting.cupSize);
-    setReimTime(setting.reminTime);
-    setModalOpen(false);
-  }
+
 
   const addWater = (values: number) => {
     setWaterIntake(currentIntake => currentIntake + values);
@@ -37,7 +31,7 @@ export default function Home({ navigation }: any) {
 
   return (
     <ScrollView>
-      <View style={styles.container}>
+      <View style={GlobalCss.container}>
 
         <View style={{ width: Dimensions.get('window').width * 0.8, paddingTop: 5 }}>
 
@@ -58,38 +52,3 @@ export default function Home({ navigation }: any) {
     </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-
-  container: {
-    flex: 1,
-    backgroundColor: 'lightblue',
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-
-
-  tabContainer: {
-    flexDirection: 'row',
-    backgroundColor: '#e4e9f0',
-    borderRadius: 20,
-    overflow: 'hidden',
-    marginTop: 20,
-  },
-  tab: {
-    flex: 1,
-    padding: 10,
-    alignItems: 'center',
-  },
-  activeTab: {
-    backgroundColor: 'white',
-  },
-  tabText: {
-    color: 'gray',
-    fontWeight: '700',
-  },
-  activeTabText: {
-    color: 'black',
-    fontWeight: '700',
-  },
-});
