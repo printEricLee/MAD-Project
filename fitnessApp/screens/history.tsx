@@ -1,15 +1,30 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, View, Text, Button } from 'react-native';
-import { useEffect } from 'react';
+import { ScrollView, StyleSheet, View, Text, Button } from 'react-native';
+import { Dimensions } from 'react-native';
 
 import Header from '../components/header';
 
-export default function History({ navigation, routes }: any) {
+import GlobalCss from '../assets/css/style';
+
+export default function History({ navigation, route }: any) {
+
+    const { setModalOpen, saveSetting, goal, cupSize, reminTime,
+        modalOpen, activeTab, setActiveTab } = route.params;
 
     return (
-        <View style={styles.container}>
-            <Header></Header>
-        </View>
+        <ScrollView>
+            <View style={GlobalCss.container}>
+
+                <View style={{ width: Dimensions.get('window').width * 0.8, paddingTop: 5 }}>
+
+                    <Header setModalOpen={setModalOpen} saveSetting={saveSetting} modalOpen={modalOpen} goal={goal} cupSize={cupSize}
+                        reminTime={reminTime} activeTab={activeTab} setActiveTab={setActiveTab}
+                        navigation={navigation} />
+
+                </View >
+
+            </View>
+
+        </ScrollView>
     );
 }
 

@@ -22,7 +22,7 @@ export default function Home({ navigation }: any) {
   const [cupSize, setCupSize] = useState<number>(250);
   const [reminTime, setReimTime] = useState<number>(60); //minute
   const [recordDate, setRecordDate] = useState<recordType[]>([]);
-  const [activeTab, setActiveTab] = useState('Today');
+  const [activeTab, setActiveTab] = useState<'Today' | 'History'>('Today');
 
   const saveSetting = (setting: any) => {
     setGoal(setting.goal);
@@ -31,8 +31,15 @@ export default function Home({ navigation }: any) {
     setModalOpen(false);
   }
 
-  const addWater = (values: number) => {
-    setWaterIntake(currentIntake => currentIntake + values);
+  const addWaterRecord = (values: number) => {
+    setRecordDate((currantRecordDate: any) => [
+      {
+        id: Math.random(),
+        time: new Date(),
+        quan: values,
+      },
+      ...currantRecordDate
+    ]);
   };
 
   const customAmounts = [100, 200];
@@ -49,7 +56,7 @@ export default function Home({ navigation }: any) {
 
           <Schedule goal={goal} waterIntake={waterIntake} />
 
-          <WaterType addWater={addWater} customAmounts={customAmounts} recordDate={recordDate} setRecordDate={setRecordDate} />
+          <WaterType addWaterRecord={addWaterRecord} customAmounts={customAmounts} recordDate={recordDate} setRecordDate={setRecordDate} />
 
           <SubRecord recordDate={recordDate} setRecordDate={setRecordDate} />
 

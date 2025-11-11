@@ -1,5 +1,8 @@
-import { StyleSheet, View, Text, TouchableOpacity, Modal, TouchableWithoutFeedback, Keyboard } from 'react-native';
+import { StyleSheet, View, TouchableOpacity, Modal, TouchableWithoutFeedback, Keyboard } from 'react-native';
 import { MaterialIcons, FontAwesome6 } from '@expo/vector-icons';
+import { Button, ButtonIcon } from '@/components/ui/button';
+import { SettingsIcon } from '@/components/ui/icon';
+import { Text } from '@/components/ui/text';
 
 import Setting from './setting';
 
@@ -10,9 +13,11 @@ export default function Header({ setModalOpen, saveSetting, goal, cupSize, remin
         navigation.navigate('Home')
     }
     const historyPageHandler = () => {
-        navigation.navigate('History', 
-            {setModalOpen, saveSetting, goal, cupSize, reminTime,
-            modalOpen, activeTab, setActiveTab}
+        navigation.navigate('History',
+            {
+                setModalOpen, saveSetting, goal, cupSize, reminTime,
+                modalOpen, activeTab, setActiveTab, navigation
+            }
         )
     }
 
@@ -28,17 +33,22 @@ export default function Header({ setModalOpen, saveSetting, goal, cupSize, remin
                     />
 
                     <View style={{ marginHorizontal: 20, }}>
-                        <Text style={{ fontSize: 20, fontWeight: 'bold' }}>Hydration Tracker</Text>
+                        <Text style={{color: 'black',}} size='3xl' bold >Hydration Tracker</Text>
                         <Text style={{ color: '#666' }}>Stay healthy, stay hydrated</Text>
                     </View>
                 </View>
 
-                <TouchableOpacity
+                {/* <TouchableOpacity
                     onPress={() => { setModalOpen(true); console.log("setting is opend"); }}
                     style={{ marginTop: 10, }}
                 >
                     <MaterialIcons name="settings-suggest" size={24} color="black" />
-                </TouchableOpacity>
+                </TouchableOpacity> */}
+
+                <Button variant="link" action="primary"
+                    onPress={() => { setModalOpen(true); console.log("setting is opend"); }}>
+                    <ButtonIcon as={SettingsIcon} />
+                </Button>
 
                 <Modal visible={modalOpen} animationType='fade' transparent={true} >
                     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -56,6 +66,7 @@ export default function Header({ setModalOpen, saveSetting, goal, cupSize, remin
                 </Modal>
 
             </View>
+
 
             <View style={styles.tabContainer}>
                 <TouchableOpacity

@@ -4,8 +4,6 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import Home from '../screens/home';
 import History from '../screens/history';
 
-import { useSetting } from '../components/controlTool';
-
 const Stack = createNativeStackNavigator();
 
 export default function HomeStack() {

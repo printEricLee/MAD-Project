@@ -1,8 +1,5 @@
-import { StatusBar } from 'expo-status-bar';
-import { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Dimensions } from 'react-native';
-import { useEffect } from 'react';
 
 import SubRecord from './subRecord';
 
@@ -15,7 +12,7 @@ const presets = [
     { label: 'Large', amount: 750, emoji: '🍾' },
 ]
 
-export default function WaterType({ customAmounts, addWater, recordDate = [], setRecordDate }: any) {
+export default function WaterType({ customAmounts, addWaterRecord, recordDate = [], setRecordDate }: any) {
 
     return (
         <View style={GlobalCss.background}>
@@ -28,15 +25,7 @@ export default function WaterType({ customAmounts, addWater, recordDate = [], se
                         key={label}
                         style={styles.presetButton}
                         onPress={() => {
-                            addWater(amount);
-                            setRecordDate((currantRecordDate: any) => [
-                                ...currantRecordDate,
-                                {
-                                    id: Math.random(),
-                                    time: new Date(),
-                                    quan: amount,
-                                }
-                            ]);
+                            addWaterRecord(amount);
                         }}
                     >
 
@@ -53,15 +42,7 @@ export default function WaterType({ customAmounts, addWater, recordDate = [], se
 
             <View style={styles.customRow}>
                 <TouchableOpacity style={styles.customButton} activeOpacity={0.7} onPress={() => {
-                    addWater(50);
-                    setRecordDate((currantRecordDate: any) => [
-                        ...currantRecordDate,
-                        {
-                            id: Math.random(),
-                            time: new Date(),
-                            quan: 50,
-                        }
-                    ])
+                    addWaterRecord(50);
                 }
                 }>
                     <Text style={styles.customPlus}>+</Text>
@@ -69,25 +50,12 @@ export default function WaterType({ customAmounts, addWater, recordDate = [], se
                 {
                     customAmounts.map((amount: number) => (
                         <TouchableOpacity key={amount} style={styles.customAmountButton} activeOpacity={0.7} onPress={() => {
-                            addWater(amount);
-                            setRecordDate((currantRecordDate: any) => [
-                                ...currantRecordDate,
-                                {
-                                    id: Math.random(),
-                                    time: new Date(),
-                                    quan: amount,
-                                }
-                            ])
-                        }
-                        }
+                            addWaterRecord(amount)
+                        }}
                         >
                             <Text style={styles.customAmountText}>+{amount}ml</Text>
                         </TouchableOpacity>
                     ))}
-            </View>
-
-            <View style={{ display: 'none', }}>
-                <SubRecord recordDate={recordDate} setRecordDate={setRecordDate} />
             </View>
         </View>
     );
