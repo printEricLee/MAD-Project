@@ -19,15 +19,14 @@ export default function Home({ navigation }: any) {
   const {cupSize, setCupSize} = useSetting();
   const {reminTime, setReimTime} = useSetting(); //minute
   const {recordDate, setRecordDate} = useSetting();
-  
-
-
 
   const addWater = (values: number) => {
     setWaterIntake(currentIntake => currentIntake + values);
   };
 
   const customAmounts = [100, 200];
+
+  const { saveSetting } = useSetting();
 
   return (
     <ScrollView>

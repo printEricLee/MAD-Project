@@ -43,7 +43,7 @@ export default function Header({ setModalOpen, saveSetting, goal, cupSize, remin
                     <MaterialIcons name="settings-suggest" size={24} color="black" />
                 </TouchableOpacity>
 
-                <Modal visible={modalOpen} animationType='fade' transparent={true} >
+                <Modal visible={modalOpen} animationType='fade' transparent={true} onTouchCancel={() => setModalOpen(false)}>
                     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
                         <View style={styles.modalBackground}>
                             <View>

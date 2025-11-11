@@ -17,6 +17,7 @@ export default function History({ navigation, route }: any) {
     const { cupSize, setCupSize } = useSetting();
     const { reminTime, setReimTime } = useSetting(); //minute
     const { recordDate, setRecordDate } = useSetting();
+    const saveSetting = useSetting();
 
     // useEffect(() => {
     //     console.log(goal, cupSize, reminTime);

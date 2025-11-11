@@ -1,6 +1,4 @@
-import { StatusBar } from 'expo-status-bar';
-import { useState } from 'react';
-import { SafeAreaView, Dimensions, ScrollView, StyleSheet, View, Text, FlatList, TouchableOpacity, Modal, TouchableWithoutFeedback, Keyboard } from 'react-native';
+import { StyleSheet, View, Text} from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 
 export default function Schedule({ waterIntake, goal }: any) {

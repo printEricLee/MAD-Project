@@ -4,7 +4,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import Home from '../screens/home';
 import History from '../screens/history';
 
-import { useModal, useTab } from '../components/controlTool';
+import { useSetting } from '../components/controlTool';
 
 const Stack = createNativeStackNavigator();
 
