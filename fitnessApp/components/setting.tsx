@@ -1,8 +1,13 @@
 import React from 'react';
-import { StyleSheet, Button, TextInput, View, Text, TouchableOpacity } from 'react-native';
+import { StyleSheet, View, TouchableOpacity } from 'react-native';
+import { Text } from '@/components/ui/text';
 import { Formik } from 'formik';
 import { Dimensions } from 'react-native';
 import { Entypo } from '@expo/vector-icons';
+import { Input, InputField } from '@/components/ui/input';
+import { Button, ButtonIcon } from '@/components/ui/button';
+import { CloseIcon, SettingsIcon } from '@/components/ui/icon';
+import { Box } from '@/components/ui/box';
 
 export default function Setting({ setModalOpen, saveSetting, goal, cupSize, reminTime }: any) {
 
@@ -19,48 +24,60 @@ export default function Setting({ setModalOpen, saveSetting, goal, cupSize, remi
           {(props) => (
             <>
 
-              <TouchableOpacity
+              <Button
+                variant="link"
+                action="primary"
                 onPress={() => setModalOpen(false)}
-                style={styles.close_icon}
+                className='flex justify-end mr-4'
               >
-                <Entypo name="cross" size={24} color="black" />
-              </TouchableOpacity>
+                <ButtonIcon as={CloseIcon} color='black' />
+              </Button>
 
-              <Text style={styles.Title}>Settings</Text>
-              <Text style={styles.note}>Customize your hydration tracking preferences</Text>
+
+              <Text size='3xl' bold style={{ color: 'black' }} >Settings</Text>
+              <Text size='xs' className='mt-4' style={{ color: 'gray' }} >Customize your hydration tracking preferences</Text>
 
               {/* Daily Goal */}
-              <Text style={styles.label}>Daily Goal (ml)</Text>
-              <TextInput
-                style={styles.box}
-                keyboardType="numeric"
-                onChangeText={props.handleChange('goal')}
-                value={String(props.values.goal)}
-              />
-              <Text style={styles.note}>Recommended: 2000-3000ml (8-12 cups)</Text>
+              <Text size='xl' bold style={{ color: 'black' }} >Daily Goal (ml)</Text>
+
+              <Input className='m-2'>
+                <InputField type="text" keyboardType="numeric"
+                  onChangeText={props.handleChange('goal')}
+                  value={String(props.values.goal)}
+                  style={{ color: 'black' }}
+                />
+              </Input>
+
+              <Text size='xs' className='mt-4' style={{ color: 'gray' }} >Recommended: 2000-3000ml (8-12 cups)</Text>
 
               {/* Default Cup Size */}
-              <Text style={styles.label}>Default Cup Size (ml)</Text>
-              <TextInput
-                style={styles.box}
-                keyboardType="numeric"
-                onChangeText={props.handleChange('cupSize')}
-                value={String(props.values.cupSize)}
-              />
-              <Text style={styles.note}>Standard cup is 250ml (8 oz)</Text>
+              <Text size='xl' bold style={{ color: 'black' }} >Default Cup Size (ml)</Text>
+
+              <Input className='m-2'>
+                <InputField type="text" keyboardType="numeric"
+                  onChangeText={props.handleChange('cupSize')}
+                  value={String(props.values.cupSize)}
+                  style={{ color: 'black' }}
+                />
+              </Input>
+
+              <Text size='xs' className='mt-4' style={{ color: 'gray' }} >Standard cup is 250ml (8 oz)</Text>
 
               {/* Reminder Interval */}
-              <Text style={styles.label}>Reminder Interval (minutes)</Text>
-              <TextInput
-                style={styles.box}
-                keyboardType="numeric"
-                onChangeText={props.handleChange('reminTime')}
-                value={String(props.values.reminTime)}
-              />
-              <Text style={styles.note}>How often to remind you to drink water</Text>
+              <Text size='xl' bold style={{ color: 'black' }} >Reminder Interval (minutes)</Text>
+
+              <Input className='m-2'>
+                <InputField type="text" keyboardType="numeric"
+                  onChangeText={props.handleChange('reminTime')}
+                  value={String(props.values.reminTime)}
+                  style={{ color: 'black' }}
+                />
+              </Input>
+
+              <Text size='xs' className='mt-4' style={{ color: 'gray' }} >How often to remind you to drink water</Text>
 
               {/* Quick Presets */}
-              <Text style={styles.label}>Quick Presets</Text>
+              <Text size='xl' bold style={{ color: 'black' }} >Quick Presets</Text>
               <View style={styles.quickPresetContainer}>
                 <TouchableOpacity style={styles.quickPresetButton} onPress={() => {
                   props.setFieldValue('goal', '2000');

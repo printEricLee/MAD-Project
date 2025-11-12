@@ -9,18 +9,6 @@ import Setting from './setting';
 export default function Header({ setModalOpen, saveSetting, goal, cupSize, reminTime,
     modalOpen, activeTab, setActiveTab, navigation }: any) {
 
-    const recordPageHandler = () => {
-        navigation.navigate('Home')
-    }
-    const historyPageHandler = () => {
-        navigation.navigate('History',
-            {
-                setModalOpen, saveSetting, goal, cupSize, reminTime,
-                modalOpen, activeTab, setActiveTab, navigation
-            }
-        )
-    }
-
     return (
         <View>
             <View style={styles.topTitle} >
@@ -67,29 +55,6 @@ export default function Header({ setModalOpen, saveSetting, goal, cupSize, remin
 
             </View>
 
-
-            <View style={styles.tabContainer}>
-                <TouchableOpacity
-                    style={[styles.tab, activeTab === 'Today' && styles.activeTab]}
-                    onPress={() => {
-                        setActiveTab('Today');
-                        recordPageHandler();
-                    }}
-                >
-                    <Text style={activeTab === 'Today' ? styles.activeTabText : styles.tabText}>Today</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                    style={[styles.tab, activeTab === 'History' && styles.activeTab]}
-                    onPress={() => {
-                        setActiveTab('History');
-                        historyPageHandler();
-                    }}
-                >
-                    <Text style={activeTab === 'History' ? styles.activeTabText : styles.tabText}>History</Text>
-                </TouchableOpacity>
-            </View>
-
         </View>
     );
 }
@@ -113,31 +78,5 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         marginTop: 60,
         justifyContent: 'space-between'
-    },
-
-
-
-    tabContainer: {
-        flexDirection: 'row',
-        backgroundColor: '#e4e9f0',
-        borderRadius: 20,
-        overflow: 'hidden',
-        marginTop: 20,
-    },
-    tab: {
-        flex: 1,
-        padding: 10,
-        alignItems: 'center',
-    },
-    activeTab: {
-        backgroundColor: 'white',
-    },
-    tabText: {
-        color: 'gray',
-        fontWeight: '700',
-    },
-    activeTabText: {
-        color: 'black',
-        fontWeight: '700',
     },
 });
