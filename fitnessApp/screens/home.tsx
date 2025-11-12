@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Dimensions, ScrollView, StyleSheet, View, Text, TouchableOpacity } from 'react-native';
+import { Dimensions, ScrollView, View } from 'react-native';
 
 import Header from '../components/header';
 import Schedule from '../components/schedule';
@@ -8,7 +8,7 @@ import WaterType from '../components/waterType';
 
 import GlobalCss from '../assets/css/style';
 
-export default function Home({ navigation }: any) {
+export default function HomePage({ navigation }: any) {
 
   interface recordType {
     id: number
@@ -18,6 +18,7 @@ export default function Home({ navigation }: any) {
 
   const [modalOpen, setModalOpen] = useState<boolean>(false);
   const [waterIntake, setWaterIntake] = useState<number>(0);
+
   const [goal, setGoal] = useState<number>(2000);
   const [cupSize, setCupSize] = useState<number>(250);
   const [reminTime, setReimTime] = useState<number>(60); //minute

@@ -1,16 +1,10 @@
-import { StyleSheet, View, Text} from 'react-native';
-import Svg, { Circle } from 'react-native-svg';
+import { StyleSheet, View } from 'react-native';
+import { Box } from '@/components/ui/box';
+import { Text } from '@/components/ui/text';
 
 import GlobalCss from '../assets/css/style';
 
 export default function Schedule({ waterIntake, goal }: any) {
-
-    const radius = 50;
-    const strokeWidth = 18;
-    const diameter = radius * 2;
-    const circumference = 2 * Math.PI * radius;
-    const progress = Math.min(waterIntake / goal, 1);
-    const size = diameter + strokeWidth * 2;
 
     const timestamp = Date.now();
     const date = new Date(timestamp);
@@ -25,30 +19,10 @@ export default function Schedule({ waterIntake, goal }: any) {
             </View>
 
             <View style={{ justifyContent: 'center', alignItems: 'center', margin: 10, }}>
-                <Svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-                    <Circle
-                        r={radius}
-                        cx={radius + strokeWidth}
-                        cy={radius + strokeWidth}
-                        fill="transparent"
-                        stroke="#e0e0e0"
-                        strokeWidth={strokeWidth}
-                    />
-
-                    <Circle
-                        r={radius}
-                        cx={radius + strokeWidth}
-                        cy={radius + strokeWidth}
-                        fill="transparent"
-                        stroke="skyblue"
-                        strokeWidth={strokeWidth}
-                        strokeDasharray={circumference}
-                        strokeDashoffset={circumference * (1 - progress)}
-                        strokeLinecap="round"
-                        rotation="-90"
-                        origin={`${radius + strokeWidth}, ${radius + strokeWidth}`}
-                    />
-                </Svg>
+                
+                <Box className="bg-primary-500 p-5">
+                    <Text className="text-typography-0">{ goal }</Text>
+                </Box>
 
                 <Text style={{ margin: 10, fontSize: 13, color: 'rgba(0, 0, 0, 0.7)' }} >of {goal}ml goal</Text>
 
@@ -59,12 +33,3 @@ export default function Schedule({ waterIntake, goal }: any) {
         </View>
     );
 }
-
-const styles = StyleSheet.create({
-
-    sizeBoxtitle: {
-        fontWeight: 'bold',
-        fontSize: 18,
-        marginTop: 10,
-    },
-});

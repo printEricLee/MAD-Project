@@ -6,6 +6,8 @@ import DrawerList from '@/components/menu';
 
 import GlobalCss from '../assets/css/style';
 
+
+
 export default function History({ navigation, route }: any) {
 
     const { setModalOpen, saveSetting, goal, cupSize, reminTime,

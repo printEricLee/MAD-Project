@@ -1,7 +1,7 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-import Home from '../screens/home';
+import HomePage from '../screens/home';
 import History from '../screens/history';
 
 const Stack = createNativeStackNavigator();
@@ -13,7 +13,7 @@ export default function HomeStack() {
             <Stack.Navigator initialRouteName="Home">
                 <Stack.Screen
                     name="Home"
-                    component={Home}
+                    component={HomePage}
                     options={{ headerShown: false }}
                 />
                 <Stack.Screen

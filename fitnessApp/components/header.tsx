@@ -26,13 +26,6 @@ export default function Header({ setModalOpen, saveSetting, goal, cupSize, remin
                     </View>
                 </View>
 
-                {/* <TouchableOpacity
-                    onPress={() => { setModalOpen(true); console.log("setting is opend"); }}
-                    style={{ marginTop: 10, }}
-                >
-                    <MaterialIcons name="settings-suggest" size={24} color="black" />
-                </TouchableOpacity> */}
-
                 <Button variant="link" action="primary"
                     onPress={() => { setModalOpen(true); console.log("setting is opend"); }}>
                     <ButtonIcon as={SettingsIcon} />
