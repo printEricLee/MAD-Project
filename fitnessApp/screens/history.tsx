@@ -2,7 +2,7 @@ import { ScrollView, StyleSheet, View, Text, Button } from 'react-native';
 import { Dimensions } from 'react-native';
 
 import Header from '../components/header';
-import DrawerList from '@/components/darwer';
+import DrawerList from '@/components/menu';
 
 import GlobalCss from '../assets/css/style';
 

@@ -5,7 +5,6 @@ import Header from '../components/header';
 import Schedule from '../components/schedule';
 import SubRecord from '../components/subRecord';
 import WaterType from '../components/waterType';
-import DrawerList from '@/components/darwer';
 
 import GlobalCss from '../assets/css/style';
 
@@ -41,7 +40,7 @@ export default function Home({ navigation }: any) {
       },
       ...currantRecordDate
     ]);
-    setWaterIntake(values);
+    setWaterIntake(currantWaterRecord => currantWaterRecord + values);
     console.log("Water intake save successful.");
   };
 
@@ -50,10 +49,6 @@ export default function Home({ navigation }: any) {
   return (
     <ScrollView>
       <View style={GlobalCss.container}>
-
-        <DrawerList setModalOpen={setModalOpen} saveSetting={saveSetting} modalOpen={modalOpen} goal={goal} cupSize={cupSize}
-            reminTime={reminTime} activeTab={activeTab} setActiveTab={setActiveTab}
-            navigation={navigation} />
 
         <View style={{ width: Dimensions.get('window').width * 0.8, paddingTop: 5 }}>
 
