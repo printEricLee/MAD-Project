@@ -29,14 +29,6 @@ export default function WaterType({ customAmounts, addWater, recordDate = [], se
                         style={styles.presetButton}
                         onPress={() => {
                             addWater(amount);
-                            setRecordDate((currantRecordDate: any) => [
-                                ...currantRecordDate,
-                                {
-                                    id: Math.random(),
-                                    time: new Date(),
-                                    quan: amount,
-                                }
-                            ]);
                         }}
                     >
 
@@ -54,14 +46,6 @@ export default function WaterType({ customAmounts, addWater, recordDate = [], se
             <View style={styles.customRow}>
                 <TouchableOpacity style={styles.customButton} activeOpacity={0.7} onPress={() => {
                     addWater(50);
-                    setRecordDate((currantRecordDate: any) => [
-                        ...currantRecordDate,
-                        {
-                            id: Math.random(),
-                            time: new Date(),
-                            quan: 50,
-                        }
-                    ])
                 }
                 }>
                     <Text style={styles.customPlus}>+</Text>
@@ -70,14 +54,6 @@ export default function WaterType({ customAmounts, addWater, recordDate = [], se
                     customAmounts.map((amount: number) => (
                         <TouchableOpacity key={amount} style={styles.customAmountButton} activeOpacity={0.7} onPress={() => {
                             addWater(amount);
-                            setRecordDate((currantRecordDate: any) => [
-                                ...currantRecordDate,
-                                {
-                                    id: Math.random(),
-                                    time: new Date(),
-                                    quan: amount,
-                                }
-                            ])
                         }
                         }
                         >

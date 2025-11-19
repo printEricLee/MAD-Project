@@ -33,6 +33,14 @@ export default function Home({ navigation }: any) {
 
   const addWater = (values: number) => {
     setWaterIntake(currentIntake => currentIntake + values);
+    setRecordDate((currantRecordDate: any) => [
+      {
+        id: Math.random(),
+        time: new Date(),
+        quan: values,
+      },
+      ...currantRecordDate
+    ]);
   };
 
   const customAmounts = [100, 200];
