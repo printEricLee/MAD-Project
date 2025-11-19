@@ -4,13 +4,16 @@ import { Text } from '@/components/ui/text';
 import { Formik } from 'formik';
 import { Dimensions } from 'react-native';
 import { Entypo } from '@expo/vector-icons';
+<<<<<<< HEAD
 import { Input, InputField } from '@/components/ui/input';
 import { Button, ButtonIcon } from '@/components/ui/button';
 import { CloseIcon, SettingsIcon } from '@/components/ui/icon';
 import { Box } from '@/components/ui/box';
+=======
+import { useSetting } from './controlTool';
+>>>>>>> parent of b914d02 (latest)
 
 export default function Setting({ setModalOpen, saveSetting, goal, cupSize, reminTime }: any) {
-
   return (
     <View>
       <View style={styles.background}>

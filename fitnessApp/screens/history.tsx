@@ -1,5 +1,12 @@
+<<<<<<< HEAD
 import { ScrollView, StyleSheet, View, Text, Button } from 'react-native';
 import { Dimensions } from 'react-native';
+=======
+import { StatusBar } from 'expo-status-bar';
+import { StyleSheet, View, Text, Button } from 'react-native';
+import { useEffect } from 'react';
+import GlobalCss from '../assets/css/style';
+>>>>>>> parent of b914d02 (latest)
 
 import Header from '../components/header';
 import DrawerList from '@/components/menu';
@@ -14,6 +21,7 @@ export default function History({ navigation, route }: any) {
         modalOpen, activeTab, setActiveTab } = route.params;
 
     return (
+<<<<<<< HEAD
         <ScrollView>
             <View style={GlobalCss.container}>
 
@@ -32,13 +40,10 @@ export default function History({ navigation, route }: any) {
             </View>
 
         </ScrollView>
+=======
+        <View style={GlobalCss.container}>
+            <Header></Header>
+        </View>
+>>>>>>> parent of b914d02 (latest)
     );
 }
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: 'lightblue',
-        justifyContent: 'center',
-    },
-})

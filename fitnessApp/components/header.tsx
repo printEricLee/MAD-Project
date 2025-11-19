@@ -5,10 +5,28 @@ import { SettingsIcon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 
 import Setting from './setting';
+import GlobalCss from '../assets/css/style';
+
+import GlobalCss from '../assets/css/style';
 
 export default function Header({ setModalOpen, saveSetting, goal, cupSize, reminTime,
     modalOpen, activeTab, setActiveTab, navigation }: any) {
 
+<<<<<<< HEAD
+=======
+    const recordPageHandler = () => {
+        navigation.navigate('Home')
+    }
+    const historyPageHandler = () => {
+        navigation.navigate('History',
+            {
+                goal, cupSize, reminTime,
+                modalOpen, activeTab
+            }
+        )
+    }
+
+>>>>>>> parent of b914d02 (latest)
     return (
         <View>
             <View style={styles.topTitle} >
@@ -31,7 +49,7 @@ export default function Header({ setModalOpen, saveSetting, goal, cupSize, remin
                     <ButtonIcon as={SettingsIcon} />
                 </Button>
 
-                <Modal visible={modalOpen} animationType='fade' transparent={true} >
+                <Modal visible={modalOpen} animationType='fade' transparent={true} onTouchCancel={() => setModalOpen(false)}>
                     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
                         <View style={styles.modalBackground}>
                             <View>
@@ -54,13 +72,6 @@ export default function Header({ setModalOpen, saveSetting, goal, cupSize, remin
 
 const styles = StyleSheet.create({
 
-    container: {
-        flex: 1,
-        backgroundColor: 'lightblue',
-        justifyContent: 'center',
-        flexDirection: 'row',
-    },
-
     modalBackground: {
         flex: 1,
         backgroundColor: 'rgba(0,0,0,0.5)',
@@ -72,4 +83,32 @@ const styles = StyleSheet.create({
         marginTop: 60,
         justifyContent: 'space-between'
     },
+<<<<<<< HEAD
+=======
+
+
+    tabContainer: {
+        flexDirection: 'row',
+        backgroundColor: '#e4e9f0',
+        borderRadius: 20,
+        overflow: 'hidden',
+        marginTop: 20,
+    },
+    tab: {
+        flex: 1,
+        padding: 10,
+        alignItems: 'center',
+    },
+    activeTab: {
+        backgroundColor: 'white',
+    },
+    tabText: {
+        color: 'gray',
+        fontWeight: '700',
+    },
+    activeTabText: {
+        color: 'black',
+        fontWeight: '700',
+    },
+>>>>>>> parent of b914d02 (latest)
 });
