@@ -1,18 +1,25 @@
-import { StyleSheet, View, Text, Dimensions } from 'react-native';
+import { Dimensions, StyleSheet, Text, View } from 'react-native';
 import GlobalCss from '../assets/css/style';
 
-import { Progress, ProgressFilledTrack } from '@/components/ui/progress';
 import { Center } from '@/components/ui/center';
+import { Progress, ProgressFilledTrack } from '@/components/ui/progress';
+
+import { useWater } from '@/hooks/water-context';
 
 const { width, height } = Dimensions.get('window');
 const size = Math.min(width * 0.2, height * 0.1);
 
-export default function Schedule({ waterIntake, goal }: any) {
+export default function Schedule() {
     const timestamp = Date.now();
     const date = new Date(timestamp);
     const formattedDate = date.toLocaleDateString('en-US', {
         weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
     });
+
+    const {
+        waterIntake,
+        goal,
+    } = useWater();
 
     return (
         <View style={[GlobalCss.background, styles.container]}>

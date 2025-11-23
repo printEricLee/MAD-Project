@@ -1,10 +1,9 @@
-import React from 'react';
-import { StyleSheet, Button, TextInput, View, Text, TouchableOpacity } from 'react-native';
-import { Formik } from 'formik';
-import { Dimensions } from 'react-native';
 import { Entypo } from '@expo/vector-icons';
+import { Formik } from 'formik';
+import React from 'react';
+import { Dimensions, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-export default function Setting({ setModalOpen, saveSetting, goal, cupSize, reminTime }: any) {
+export default function SettingScreen({ setModalOpen, saveSetting, goal, cupSize, reminTime, setCurrentComponent }: any) {
 
   return (
     <View>
@@ -12,19 +11,23 @@ export default function Setting({ setModalOpen, saveSetting, goal, cupSize, remi
         <Formik
           initialValues={{ goal, cupSize, reminTime }}
           onSubmit={(values) => {
-            console.log(values),
-              saveSetting(values)
+              saveSetting({
+                goal: Number(values.goal),
+                cupSize: Number(values.cupSize),
+                reminTime: Number(values.reminTime)
+              });
+              setCurrentComponent("Profile");
           }}
         >
           {(props) => (
             <>
 
-              <TouchableOpacity
-                onPress={() => setModalOpen(false)}
+              <Pressable
+                onPress={() => {setModalOpen(false); setCurrentComponent("Profile");}}
                 style={styles.close_icon}
               >
                 <Entypo name="cross" size={24} color="black" />
-              </TouchableOpacity>
+              </Pressable>
 
               <Text style={styles.Title}>Settings</Text>
               <Text style={styles.note}>Customize your hydration tracking preferences</Text>
@@ -62,29 +65,29 @@ export default function Setting({ setModalOpen, saveSetting, goal, cupSize, remi
               {/* Quick Presets */}
               <Text style={styles.label}>Quick Presets</Text>
               <View style={styles.quickPresetContainer}>
-                <TouchableOpacity style={styles.quickPresetButton} onPress={() => {
+                <Pressable style={styles.quickPresetButton} onPress={() => {
                   props.setFieldValue('goal', '2000');
                   props.setFieldValue('cupSize', '250');
                   props.setFieldValue('reminTime', '60');
                 }}>
                   <Text style={{ fontWeight: 'bold', color: '#000', }}>Standard</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.quickPresetButton} onPress={() => {
+                </Pressable>
+                <Pressable style={styles.quickPresetButton} onPress={() => {
                   props.setFieldValue('goal', '3000');
                   props.setFieldValue('cupSize', '300');
                   props.setFieldValue('reminTime', '45');
                 }}>
                   <Text style={{ fontWeight: 'bold', color: '#000', }}>Athletic</Text>
-                </TouchableOpacity>
+                </Pressable>
               </View>
 
               {/* Buttons */}
-              <TouchableOpacity style={styles.saveButton} onPress={props.handleSubmit as any}>
+              <Pressable style={styles.saveButton} onPress={props.handleSubmit as any}>
                 <Text style={{ color: '#fff', fontWeight: 'bold', fontSize: 16, }}>Save Changes</Text>
-              </TouchableOpacity>
-              <TouchableOpacity style={styles.cancelButton} onPress={() => setModalOpen(false)}>
+              </Pressable>
+              <Pressable style={styles.cancelButton} onPress={() => {setModalOpen(false); setCurrentComponent("Profile");}}>
                 <Text style={{ color: '#000', fontSize: 16, }}>Cancel</Text>
-              </TouchableOpacity>
+              </Pressable>
             </>
           )}
         </Formik>

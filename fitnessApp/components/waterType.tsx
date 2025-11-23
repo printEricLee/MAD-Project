@@ -1,29 +1,28 @@
-import { StatusBar } from 'expo-status-bar';
-import { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { Dimensions } from 'react-native';
-import { useEffect } from 'react';
+import { Dimensions, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-import SubRecord from './subRecord';
 
 import GlobalCss from '../assets/css/style';
 
+import { useWater } from '@/hooks/water-context';
+
 const presets = [
-    { label: 'Small', amount: 150, emoji: '🥤' },
-    { label: 'Cup', amount: 250, emoji: '☕' },
-    { label: 'Bottle', amount: 500, emoji: '🍼' },
-    { label: 'Large', amount: 750, emoji: '🍾' },
+    { label: 'Glass', amount: 250 },
+    { label: 'Bottle', amount: 500 },
+    { label: 'Large', amount: 750 },
 ]
 
-export default function WaterType({ customAmounts, addWater, recordDate = [], setRecordDate }: any) {
+export default function WaterType() {
+
+    const {
+        addWater,
+        customAmounts,
+    } = useWater();
 
     return (
         <View style={GlobalCss.background}>
-            <Text style={styles.addWatertitle}>Add Water</Text>
-            <Text style={styles.addWatersubtitle}>Quick add preset amounts</Text>
 
             <View style={styles.addWatergrid}>
-                {presets.map(({ label, amount, emoji }) => (
+                {presets.map(({ label, amount }) => (
                     <TouchableOpacity
                         key={label}
                         style={styles.presetButton}
@@ -31,8 +30,6 @@ export default function WaterType({ customAmounts, addWater, recordDate = [], se
                             addWater(amount);
                         }}
                     >
-
-                        <Text style={styles.emoji}>{emoji}</Text>
                         <Text style={styles.presetLabel}>{label}</Text>
                         <Text style={styles.presetAmount}>{amount}ml</Text>
                     </TouchableOpacity>
@@ -44,12 +41,6 @@ export default function WaterType({ customAmounts, addWater, recordDate = [], se
             <Text style={styles.subTitle}>Personal Standards</Text>
 
             <View style={styles.customRow}>
-                <TouchableOpacity style={styles.customButton} activeOpacity={0.7} onPress={() => {
-                    addWater(50);
-                }
-                }>
-                    <Text style={styles.customPlus}>+</Text>
-                </TouchableOpacity>
                 {
                     customAmounts.map((amount: number) => (
                         <TouchableOpacity key={amount} style={styles.customAmountButton} activeOpacity={0.7} onPress={() => {
@@ -62,9 +53,6 @@ export default function WaterType({ customAmounts, addWater, recordDate = [], se
                     ))}
             </View>
 
-            <View style={{ display: 'none', }}>
-                <SubRecord recordDate={recordDate} setRecordDate={setRecordDate} />
-            </View>
         </View>
     );
 }
@@ -113,22 +101,23 @@ const styles = StyleSheet.create({
     },
     addWatergrid: {
         flexDirection: 'row',
-        flexWrap: 'wrap',
         justifyContent: 'space-between',
         marginTop: 20,
         marginLeft: 20,
         marginRight: 20,
+        gap: 12,
     },
     presetButton: {
-        width: '48%',
+        flex: 1,
         backgroundColor: 'white',
-        borderRadius: 8,
+        borderRadius: 12,
         borderWidth: 1,
         borderColor: '#e3e8f0',
-        paddingVertical: 12,
-        paddingHorizontal: 8,
-        marginBottom: 12,
+        paddingVertical: 16,
+        paddingHorizontal: 12,
         alignItems: 'center',
+        justifyContent: 'center',
+        minHeight: 80,
     },
     emoji: {
         fontSize: 30,
@@ -136,12 +125,12 @@ const styles = StyleSheet.create({
     },
     presetLabel: {
         fontWeight: 'bold',
-        fontSize: 14,
-        marginBottom: 2,
+        fontSize: 15,
+        marginBottom: 4,
         color: '#111827',
     },
     presetAmount: {
-        fontSize: 12,
+        fontSize: 13,
         color: '#6b7280',
     },
     divider: {
