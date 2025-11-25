@@ -3,7 +3,7 @@ import { HStack } from '@/components/ui/hstack';
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
-import { useWater } from '@/hooks/water-context';
+import { useWater } from '@/contexts/water-context';
 import { Droplet } from 'lucide-react-native';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import Header from '../../components/header';

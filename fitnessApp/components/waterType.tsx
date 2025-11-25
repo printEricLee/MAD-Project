@@ -3,7 +3,7 @@ import { Dimensions, StyleSheet, Text, TouchableOpacity, View } from 'react-nati
 
 import GlobalCss from '../assets/css/style';
 
-import { useWater } from '@/hooks/water-context';
+import { useWater } from '@/contexts/water-context';
 
 const presets = [
     { label: 'Glass', amount: 250 },

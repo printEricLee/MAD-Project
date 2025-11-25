@@ -6,8 +6,8 @@ import 'react-native-reanimated';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
 import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
+import { WaterProvider } from '@/contexts/water-context';
 import '@/global.css';
-import { WaterProvider } from '@/hooks/water-context';
 
 
 export const unstable_settings = {

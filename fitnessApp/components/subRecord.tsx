@@ -1,7 +1,7 @@
 import React from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { useWater } from '@/hooks/water-context';
+import { useWater } from '@/contexts/water-context';
 import GlobalCss from '../assets/css/style';
 
 const ITEM_HEIGHT = 70;

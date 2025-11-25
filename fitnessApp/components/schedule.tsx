@@ -4,7 +4,7 @@ import GlobalCss from '../assets/css/style';
 import { Center } from '@/components/ui/center';
 import { Progress, ProgressFilledTrack } from '@/components/ui/progress';
 
-import { useWater } from '@/hooks/water-context';
+import { useWater } from '@/contexts/water-context';
 
 const { width, height } = Dimensions.get('window');
 const size = Math.min(width * 0.2, height * 0.1);

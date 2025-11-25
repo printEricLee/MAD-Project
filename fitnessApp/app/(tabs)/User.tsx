@@ -5,7 +5,7 @@ import Profile from '../screens/Profile';
 import SettingScreen from "../screens/Setting";
 
 import { Box } from "@/components/ui/box";
-import { useWater } from '@/hooks/water-context';
+import { useWater } from '@/contexts/water-context';
 
 
 export default function User() {
