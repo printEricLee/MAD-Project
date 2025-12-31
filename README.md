@@ -2,6 +2,19 @@
 
 A comprehensive health and fitness tracking mobile application built with React Native and Expo. Track your daily activities, steps, water intake, sleep patterns, food consumption, and running sessions.
 
+## Platform & Technology
+
+- **Platform**: Mobile (iOS & Android)
+- **Language**: TypeScript
+- **Framework**: React Native
+- **Development Tool**: Expo (~54.0.30)
+- **React Version**: 19.1.0
+- **React Native Version**: 0.81.5
+- **Target Platforms**: 
+  - iOS (iPhone & iPad)
+  - Android (Phone & Tablet)
+  - Web (Progressive Web App)
+
 ## Features
 
 - 📊 **Activity Tracking**: Monitor daily activities and set goals
