@@ -37,36 +37,8 @@ Before you begin, ensure you have the following installed:
 
 ## Download & Installation
 
-### 1. Clone the Repository
+### 1. 
 
-```bash
-git clone https://github.com/YOUR-USERNAME/MAD-Project.git
-cd MAD-Project
-```
-
-### 2. Install Dependencies
-
-```bash
-npm install
-```
-
-or if you prefer yarn:
-
-```bash
-yarn install
-```
-
-## How to Use
-
-### Development Mode
-
-#### Start the Development Server
-
-```bash
-npm start
-```
-
-This will start the Expo development server and display a QR code in your terminal.
 
 #### Run on Your Device
 
