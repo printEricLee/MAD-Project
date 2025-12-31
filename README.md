@@ -37,54 +37,10 @@ Before you begin, ensure you have the following installed:
 
 ## Download & Installation
 
-### 1. 
+#### Download at Expo
 
-
-#### Run on Your Device
-
-1. **Install Expo Go** on your mobile device:
-   - iOS: Download from [App Store](https://apps.apple.com/app/expo-go/id982107779)
-   - Android: Download from [Google Play](https://play.google.com/store/apps/details?id=host.exp.exponent)
-
-2. **Scan the QR code**:
-   - iOS: Use the Camera app to scan the QR code
-   - Android: Use the Expo Go app to scan the QR code
-
-3. The app will build and load on your device
-
-#### Run on Emulator/Simulator
-
-**Android:**
-```bash
-npm run android
 ```
-
-**iOS (macOS only):**
-```bash
-npm run ios
-```
-
-### Offline Development
-
-If you're working without internet:
-
-```bash
-npm run start:offline
-```
-
-### Development Build
-
-For advanced features requiring native code:
-
-```bash
-# Build for Android
-npm run build:dev:android
-
-# Build for iOS
-npm run build:dev:ios
-
-# Start with dev client
-npm run start:dev
+https://expo.dev/accounts/ken0313/projects/Health/builds/0b933b8c-8b6b-40d0-9e83-d1e6422b3c33
 ```
 
 ## Project Structure
