@@ -77,7 +77,7 @@ export const HomeScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
         <View style={styles.header}>
           <Text style={styles.headerTitle}>Health</Text>
           <View style={styles.headerIcons}>
-            <TouchableOpacity 
+            {/* <TouchableOpacity 
               style={styles.languageButton}
               onPress={() => {
                 const newLanguage = language === 'en' ? 'zh-TW' : 'en';
@@ -90,7 +90,7 @@ export const HomeScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
             </TouchableOpacity>
             <TouchableOpacity onPress={() => navigation.navigate('ProfileTab')}>
               <Ionicons name="person-outline" size={24} color="#666" />
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </View>
         </View>
 
